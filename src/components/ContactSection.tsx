@@ -1,6 +1,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { ArrowRight, Check, Clock, FileUp, Mail, MapPin, Phone, X } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, FileUp, Mail, MapPin, Phone, X } from 'lucide-react';
 import { COMPANY } from '../data/catalog';
+import { loadLocalEnquiries, saveLocalEnquiries } from '../lib/catalogStore';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 interface ContactSectionProps {
@@ -54,7 +55,6 @@ export function ContactSection({
     let drawingUrl = '';
 
     try {
-      // 1. Optional drawing upload to Supabase Storage if configured
       if (drawingFile && isSupabaseConfigured && supabase) {
         const ext = drawingFile.name.split('.').pop() || 'bin';
         const fileName = `drawing-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
@@ -70,7 +70,6 @@ export function ContactSection({
         }
       }
 
-      // 2. Persist enquiry into Supabase Postgres so Admin sees it in real time
       let dbOk = false;
       if (isSupabaseConfigured && supabase) {
         const { error: dbErr } = await supabase.from('enquiries').insert({
@@ -83,9 +82,25 @@ export function ContactSection({
           status: 'new',
         });
         dbOk = !dbErr;
+      } else {
+        const existing = loadLocalEnquiries();
+        saveLocalEnquiries([
+          {
+            id: `enq-${Date.now()}`,
+            name: name.trim(),
+            phone: phone.trim(),
+            email: email.trim(),
+            product_interest: selectedProduct || undefined,
+            message: message.trim(),
+            drawing_url: drawingUrl || undefined,
+            status: 'new',
+            created_at: new Date().toISOString(),
+          },
+          ...existing,
+        ]);
+        dbOk = true;
       }
 
-      // 3. Always submit to Web3Forms so email alerts keep working reliably
       const formData = new FormData();
       formData.append('access_key', WEB3FORMS_KEY);
       formData.append('subject', `New Casting Enquiry from ${name.trim()} - Chirag Casting`);
@@ -124,13 +139,13 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="bg-obsidian py-20 sm:py-28 border-t border-white/10">
+    <section id="contact" className="bg-ink text-white py-20 sm:py-28 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-ember block">
-            04 / Get In Touch
+            04 / Request For Quotation
           </span>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.06]">
             {COMPANY.contact.enquiryHeading}
           </h2>
           <p className="mt-4 text-white/65 text-base">
@@ -138,159 +153,16 @@ export function ContactSection({
           </p>
         </div>
 
-        <div className="mt-12 grid lg:grid-cols-2 gap-8">
-          {/* Form Card */}
-          <div className="rounded-[6px] bg-graphite border border-white/10 p-6 sm:p-8">
-            {submitted ? (
-              <div className="flex flex-col items-center justify-center text-center py-12">
-                <div className="h-14 w-14 rounded-[6px] bg-gradient-to-r from-ember to-forge flex items-center justify-center">
-                  <Check className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="mt-6 font-display text-2xl font-bold text-white">
-                  Enquiry Received
-                </h3>
-                <p className="mt-3 text-sm text-white/70 max-w-sm leading-relaxed">
-                  Thank you. Our engineering team at Ajitgarh will review your specification and respond within 24 hours.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="mt-6 px-4 py-2.5 rounded-[4px] border border-white/20 text-xs font-semibold text-white hover:bg-white/5"
-                >
-                  Send Another Enquiry
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {selectedProduct && (
-                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-[4px] bg-ember/15 border border-ember/40 text-xs text-white">
-                    <span>
-                      Selected Product: <strong className="text-ember">{selectedProduct}</strong>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={onClearSelectedProduct}
-                      aria-label="Clear selected product"
-                      className="text-white/70 hover:text-white"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="enq-name" className="block text-xs font-semibold text-white/75 mb-2">
-                      Name *
-                    </label>
-                    <input
-                      id="enq-name"
-                      required
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Your full name"
-                      className="w-full rounded-[4px] bg-obsidian border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="enq-phone" className="block text-xs font-semibold text-white/75 mb-2">
-                      Phone *
-                    </label>
-                    <input
-                      id="enq-phone"
-                      required
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 9XXXX XXXXX"
-                      className="w-full rounded-[4px] bg-obsidian border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="enq-email" className="block text-xs font-semibold text-white/75 mb-2">
-                    Email *
-                  </label>
-                  <input
-                    id="enq-email"
-                    required
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full rounded-[4px] bg-obsidian border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="enq-message" className="block text-xs font-semibold text-white/75 mb-2">
-                    Requirement / Message *
-                  </label>
-                  <textarea
-                    id="enq-message"
-                    required
-                    rows={4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Part name, cast grade (CI / MS), weight, quantity..."
-                    className="w-full rounded-[4px] bg-obsidian border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember resize-none transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="enq-drawing" className="block text-xs font-semibold text-white/75 mb-2">
-                    Attach Drawing / Part Photo (Optional, max 10 MB)
-                  </label>
-                  <label
-                    htmlFor="enq-drawing"
-                    className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[4px] border border-dashed border-white/20 bg-obsidian/60 text-xs text-white/70 hover:border-ember cursor-pointer transition-colors"
-                  >
-                    <span className="inline-flex items-center gap-2 truncate">
-                      <FileUp className="w-4 h-4 text-ember shrink-0" />
-                      <span className="truncate">
-                        {drawingFile ? drawingFile.name : 'Upload PDF, JPG, PNG, or CAD file'}
-                      </span>
-                    </span>
-                    <span className="font-mono text-[10px] uppercase text-ember shrink-0">Browse</span>
-                  </label>
-                  <input
-                    id="enq-drawing"
-                    type="file"
-                    accept="image/*,.pdf,.dwg,.dxf,.step,.stp"
-                    onChange={handleFileChange}
-                    className="sr-only"
-                  />
-                </div>
-
-                {errorMsg && (
-                  <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-[4px] px-3 py-2">
-                    {errorMsg}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[4px] text-sm font-semibold text-white bg-gradient-to-r from-ember to-forge hover:brightness-110 disabled:opacity-60 transition"
-                >
-                  <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-          </div>
-
-          {/* Info & Map */}
-          <div className="flex flex-col gap-6">
-            <div className="rounded-[6px] bg-graphite border border-white/10 p-6 sm:p-8 space-y-5">
-              <div className="flex items-start gap-4">
+        <div className="mt-12 grid lg:grid-cols-12 gap-8">
+          {/* Contact Details & Map */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="rounded-[6px] bg-slatewood border border-white/10 p-6 space-y-5">
+              <div className="flex items-start gap-3.5">
                 <MapPin className="w-5 h-5 text-ember shrink-0 mt-0.5" />
                 <div className="space-y-3">
                   <div>
                     <p className="font-mono text-[11px] font-semibold text-ember uppercase tracking-wider">
-                      Factory (Foundry & Machining)
+                      Factory (Foundry &amp; Machining)
                     </p>
                     <a
                       href={COMPANY.contact.mapsLink}
@@ -302,7 +174,7 @@ export function ContactSection({
                     </a>
                   </div>
                   <div>
-                    <p className="font-mono text-[11px] font-semibold text-white/60 uppercase tracking-wider">
+                    <p className="font-mono text-[11px] font-semibold text-white/55 uppercase tracking-wider">
                       Jaipur Office
                     </p>
                     <p className="text-sm text-white/90 leading-relaxed mt-0.5">
@@ -361,11 +233,11 @@ export function ContactSection({
               </div>
             </div>
 
-            <div className="rounded-[6px] overflow-hidden border border-white/10 min-h-[280px] flex-1 relative bg-graphite">
+            <div className="rounded-[6px] overflow-hidden border border-white/10 min-h-[250px] flex-1 relative bg-slatewood">
               <iframe
                 title="Chirag Casting Factory Location - Ajitgarh, Sikar"
                 src={COMPANY.contact.mapsEmbed}
-                className="w-full h-full min-h-[280px] block"
+                className="w-full h-full min-h-[250px] block"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
@@ -373,11 +245,154 @@ export function ContactSection({
                 href={COMPANY.contact.mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute bottom-3 right-3 px-3 py-1.5 rounded-[4px] bg-obsidian/90 border border-white/20 text-xs font-semibold text-white hover:border-ember transition-colors"
+                className="absolute bottom-3 right-3 px-3 py-1.5 rounded-[4px] bg-ink/90 border border-white/20 text-xs font-semibold text-white hover:border-ember transition-colors"
               >
-                Open in Google Maps
+                Open Google Maps
               </a>
             </div>
+          </div>
+
+          {/* Enquiry Form */}
+          <div className="lg:col-span-7 rounded-[6px] bg-slatewood border border-white/10 p-6 sm:p-8">
+            {submitted ? (
+              <div className="flex flex-col items-center justify-center text-center py-16">
+                <div className="h-14 w-14 rounded-[4px] bg-bronze flex items-center justify-center">
+                  <Check className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="mt-6 font-display text-2xl font-bold text-white">
+                  Enquiry Received
+                </h3>
+                <p className="mt-3 text-sm text-white/70 max-w-sm leading-relaxed">
+                  Thank you. Our engineering team at Ajitgarh will review your specification and respond within 24 hours.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="mt-6 px-4 py-2.5 rounded-[4px] border border-white/20 text-xs font-semibold text-white hover:bg-white/5"
+                >
+                  Send Another Enquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {selectedProduct && (
+                  <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-[4px] bg-bronze/20 border border-ember/40 text-xs text-white">
+                    <span>
+                      Selected Product: <strong className="text-ember">{selectedProduct}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={onClearSelectedProduct}
+                      aria-label="Clear selected product"
+                      className="text-white/70 hover:text-white"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="enq-name" className="block text-xs font-semibold text-white/75 mb-2">
+                      Full Name *
+                    </label>
+                    <input
+                      id="enq-name"
+                      required
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your full name"
+                      className="w-full rounded-[4px] bg-ink border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="enq-phone" className="block text-xs font-semibold text-white/75 mb-2">
+                      Phone Number *
+                    </label>
+                    <input
+                      id="enq-phone"
+                      required
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 9XXXX XXXXX"
+                      className="w-full rounded-[4px] bg-ink border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="enq-email" className="block text-xs font-semibold text-white/75 mb-2">
+                    Email Address *
+                  </label>
+                  <input
+                    id="enq-email"
+                    required
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="w-full rounded-[4px] bg-ink border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="enq-message" className="block text-xs font-semibold text-white/75 mb-2">
+                    Requirement / Part Specification *
+                  </label>
+                  <textarea
+                    id="enq-message"
+                    required
+                    rows={5}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Part name, cast grade (CI / MS), weight, batch quantity..."
+                    className="w-full rounded-[4px] bg-ink border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember resize-none transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="enq-drawing" className="block text-xs font-semibold text-white/75 mb-2">
+                    Attach Drawing / Sample Photo (Optional, max 10 MB)
+                  </label>
+                  <label
+                    htmlFor="enq-drawing"
+                    className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-[4px] border border-dashed border-white/20 bg-ink/70 text-xs text-white/75 hover:border-ember cursor-pointer transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-2 truncate">
+                      <FileUp className="w-4 h-4 text-ember shrink-0" />
+                      <span className="truncate">
+                        {drawingFile ? drawingFile.name : 'Upload PDF, JPG, PNG, DWG, or STEP file'}
+                      </span>
+                    </span>
+                    <span className="font-mono text-[10px] uppercase text-ember shrink-0">Browse</span>
+                  </label>
+                  <input
+                    id="enq-drawing"
+                    type="file"
+                    accept="image/*,.pdf,.dwg,.dxf,.step,.stp"
+                    onChange={handleFileChange}
+                    className="sr-only"
+                  />
+                </div>
+
+                {errorMsg && (
+                  <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-[4px] px-3 py-2">
+                    {errorMsg}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[4px] text-sm font-semibold text-white bg-bronze hover:bg-ember disabled:opacity-60 transition-colors"
+                >
+                  <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>

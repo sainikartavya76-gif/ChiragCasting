@@ -1,51 +1,101 @@
 import { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
+import type { Product } from '../types';
 
 interface LightboxProps {
-  src: string | null;
-  title?: string;
+  product: Product | null;
+  fallback?: { src: string; title: string } | null;
   onClose: () => void;
+  onQuote?: (productName: string) => void;
 }
 
-export function Lightbox({ src, title, onClose }: LightboxProps) {
+export function Lightbox({ product, fallback, onClose, onQuote }: LightboxProps) {
+  const isOpen = Boolean(product || fallback);
+
   useEffect(() => {
-    if (!src) return;
+    if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [src, onClose]);
+  }, [isOpen, onClose]);
 
-  if (!src) return null;
+  if (!isOpen) return null;
+
+  const imgSrc = product?.image_url || fallback?.src || '';
+  const title = product?.name || fallback?.title || 'Chirag Casting';
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-ink/90 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={title || 'Product image preview'}
+      aria-label={title}
     >
       <button
         type="button"
         onClick={onClose}
         aria-label="Close image preview"
-        className="absolute top-5 right-5 inline-flex items-center justify-center h-10 w-10 rounded-[4px] bg-white/10 border border-white/20 text-white hover:bg-ember hover:border-ember transition-colors"
+        className="absolute top-5 right-5 inline-flex items-center justify-center h-10 w-10 rounded-[4px] bg-white/10 border border-white/20 text-white hover:bg-bronze hover:border-bronze transition-colors"
       >
         <X className="w-5 h-5" />
       </button>
-      <div className="max-w-4xl w-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
-        <img
-          src={src}
-          alt={title || 'Chirag Casting component'}
-          className="max-h-[82vh] w-auto max-w-full object-contain rounded-[4px] border border-white/15 bg-white"
-        />
-        {title && (
-          <p className="mt-3 font-mono text-xs uppercase tracking-wider text-white/80">
-            {title}
-          </p>
-        )}
+
+      <div
+        className="max-w-4xl w-full bg-bone text-ink rounded-[6px] border border-hairline overflow-hidden shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={product ? 'grid md:grid-cols-12' : 'block'}>
+          <div className={`${product ? 'md:col-span-7' : ''} bg-white flex items-center justify-center p-4`}>
+            <img
+              src={imgSrc}
+              alt={title}
+              className="max-h-[70vh] w-auto max-w-full object-contain rounded-[4px]"
+            />
+          </div>
+
+          {product ? (
+            <div className="md:col-span-5 p-6 flex flex-col justify-between gap-6 border-t md:border-t-0 md:border-l border-hairline bg-titanium">
+              <div>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-bronze font-semibold">
+                  {product.category}
+                </span>
+                <h3 className="mt-1.5 font-display text-2xl font-bold text-ink leading-tight">
+                  {product.name}
+                </h3>
+                <div className="mt-3 inline-block px-2.5 py-1 rounded-[4px] bg-white border border-hairline font-mono text-xs text-ink">
+                  Material: {product.material}
+                </div>
+                <p className="mt-4 text-sm text-ink/75 leading-relaxed">{product.description}</p>
+                {product.specs && (
+                  <p className="mt-4 pt-3 border-t border-hairline font-mono text-xs text-alloy">
+                    Spec: {product.specs}
+                  </p>
+                )}
+              </div>
+
+              {onQuote && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onQuote(product.name);
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[4px] bg-ink text-white text-sm font-semibold hover:bg-bronze transition-colors"
+                >
+                  <span>Request Quote for This Part</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="px-5 py-3 bg-titanium border-t border-hairline">
+              <p className="font-mono text-xs uppercase tracking-wider text-ink">{title}</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

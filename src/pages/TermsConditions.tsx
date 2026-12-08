@@ -6,28 +6,28 @@ import { Footer } from '../components/Footer';
 
 export function TermsConditions() {
   return (
-    <div className="min-h-screen bg-obsidian text-white flex flex-col">
+    <div className="min-h-screen bg-titanium text-ink flex flex-col">
       <Navbar />
       <main className="flex-1 pt-28 pb-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ember hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-bronze hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
           </Link>
 
-          <h1 className="mt-6 font-display text-3xl sm:text-4xl font-bold text-white">
+          <h1 className="mt-6 font-display text-3xl sm:text-4xl font-bold text-ink">
             Terms &amp; Conditions
           </h1>
-          <p className="mt-2 font-mono text-xs text-white/55">
+          <p className="mt-2 font-mono text-xs text-alloy">
             Last updated: December 2026 | {COMPANY.name} ({COMPANY.domain})
           </p>
 
-          <div className="mt-8 space-y-6 text-sm sm:text-base text-white/75 leading-relaxed">
+          <div className="mt-8 space-y-6 text-sm sm:text-base text-ink/80 leading-relaxed bg-bone border border-hairline rounded-[6px] p-6 sm:p-8">
             <section>
-              <h2 className="font-display text-lg font-bold text-white">1. Scope of Catalog &amp; Quotations</h2>
+              <h2 className="font-display text-lg font-bold text-ink">1. Scope of Catalog &amp; Quotations</h2>
               <p className="mt-2">
                 Product photographs and descriptions displayed on {COMPANY.domain} represent our
                 standard Cast Iron (CI), Mild Steel (MS), and Grey Iron manufacturing capabilities.
@@ -37,7 +37,7 @@ export function TermsConditions() {
             </section>
 
             <section>
-              <h2 className="font-display text-lg font-bold text-white">2. Custom Drawings &amp; Tolerances</h2>
+              <h2 className="font-display text-lg font-bold text-ink">2. Custom Drawings &amp; Tolerances</h2>
               <p className="mt-2">
                 Standard machining capability reaches +/- 0.05 mm depending on part geometry, weight
                 (up to 500 kg), and alloy grade. Buyers are responsible for confirming final
@@ -47,7 +47,7 @@ export function TermsConditions() {
             </section>
 
             <section>
-              <h2 className="font-display text-lg font-bold text-white">3. Inspection, Dispatch &amp; Payments</h2>
+              <h2 className="font-display text-lg font-bold text-ink">3. Inspection, Dispatch &amp; Payments</h2>
               <p className="mt-2">
                 All batches undergo in-house dimensional and hardness quality checks before
                 dispatch from our facility at {COMPANY.contact.factoryAddress}. Payment, freight,
@@ -56,7 +56,7 @@ export function TermsConditions() {
             </section>
 
             <section>
-              <h2 className="font-display text-lg font-bold text-white">4. Intellectual Property</h2>
+              <h2 className="font-display text-lg font-bold text-ink">4. Intellectual Property</h2>
               <p className="mt-2">
                 All branding, photographs, 3D demonstrations, and content on {COMPANY.domain}{' '}
                 belong to {COMPANY.name} and may not be republished without prior written permission.
@@ -64,7 +64,7 @@ export function TermsConditions() {
             </section>
 
             <section>
-              <h2 className="font-display text-lg font-bold text-white">5. Governing Jurisdiction</h2>
+              <h2 className="font-display text-lg font-bold text-ink">5. Governing Jurisdiction</h2>
               <p className="mt-2">
                 All commercial transactions and disputes arising out of orders placed with{' '}
                 {COMPANY.name} are subject to the laws of India and the jurisdiction of courts in

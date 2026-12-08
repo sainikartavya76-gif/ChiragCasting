@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { Box, Grid, RotateCw } from 'lucide-react';
+import { Box, Grid, Layers, RotateCw, ZoomIn, ZoomOut } from 'lucide-react';
 
 type ModelId = 'pulley' | 'flywheel' | 'hub';
 
 const MODELS: { id: ModelId; code: string; name: string; shortName: string; spec: string }[] = [
-  { id: 'pulley', code: '01', name: 'Multi-Groove Pulley', shortName: 'Pulley', spec: 'Grey CI | +/- 0.05 mm Bore' },
-  { id: 'flywheel', code: '02', name: 'CI Split Flywheel', shortName: 'Flywheel', spec: 'Balanced Rim | Up to 500 kg' },
+  { id: 'pulley', code: '01', name: 'Multi-Groove Pulley', shortName: 'Pulley', spec: 'Grey CI | +/- 0.05 mm' },
+  { id: 'flywheel', code: '02', name: 'CI Split Flywheel', shortName: 'Flywheel', spec: 'Balanced | Up to 500 kg' },
   { id: 'hub', code: '03', name: 'Machined Drive Hub', shortName: 'Drive Hub', spec: 'CI / MS | 6-Bolt Flange' },
 ];
 
@@ -14,69 +14,64 @@ function buildPulleyAssembly(
   castMat: THREE.MeshStandardMaterial,
   machinedMat: THREE.MeshStandardMaterial,
   wireMat: THREE.MeshBasicMaterial,
-  wireframe: boolean
+  wireframe: boolean,
+  exploded: boolean
 ) {
   const group = new THREE.Group();
+  const offset = exploded ? 0.55 : 0;
 
-  // Lathe profile for realistic 4-groove V-belt pulley cross-section
-  const pts: THREE.Vector2[] = [];
-  const boreR = 0.34;
-  const hubR = 0.62;
-  const webR = 1.18;
-  const rimR = 1.48;
-
-  pts.push(new THREE.Vector2(boreR, -0.48));
-  pts.push(new THREE.Vector2(hubR, -0.48));
-  pts.push(new THREE.Vector2(hubR, -0.24));
-  pts.push(new THREE.Vector2(webR, -0.24));
-  pts.push(new THREE.Vector2(webR, -0.46));
-  pts.push(new THREE.Vector2(rimR, -0.46));
-
-  // 4 machined V-grooves along outer rim
-  const grooves = 4;
-  const startY = -0.4;
+  // Outer machined V-groove rim
+  const rimPts: THREE.Vector2[] = [];
+  const webR = 1.12;
+  const rimR = 1.5;
+  rimPts.push(new THREE.Vector2(webR, -0.46));
+  rimPts.push(new THREE.Vector2(rimR, -0.46));
   const pitch = 0.22;
-  for (let i = 0; i < grooves; i++) {
-    const y0 = startY + i * pitch;
-    pts.push(new THREE.Vector2(rimR, y0));
-    pts.push(new THREE.Vector2(rimR - 0.16, y0 + pitch * 0.42));
-    pts.push(new THREE.Vector2(rimR, y0 + pitch * 0.84));
+  for (let i = 0; i < 4; i++) {
+    const y0 = -0.4 + i * pitch;
+    rimPts.push(new THREE.Vector2(rimR, y0));
+    rimPts.push(new THREE.Vector2(rimR - 0.16, y0 + pitch * 0.42));
+    rimPts.push(new THREE.Vector2(rimR, y0 + pitch * 0.84));
   }
+  rimPts.push(new THREE.Vector2(rimR, 0.46));
+  rimPts.push(new THREE.Vector2(webR, 0.46));
+  rimPts.push(new THREE.Vector2(webR, -0.46));
 
-  pts.push(new THREE.Vector2(rimR, 0.46));
-  pts.push(new THREE.Vector2(webR, 0.46));
-  pts.push(new THREE.Vector2(webR, 0.24));
-  pts.push(new THREE.Vector2(hubR, 0.24));
-  pts.push(new THREE.Vector2(hubR, 0.48));
-  pts.push(new THREE.Vector2(boreR, 0.48));
-  pts.push(new THREE.Vector2(boreR, -0.48));
+  const rim = new THREE.Mesh(new THREE.LatheGeometry(rimPts, 64), wireframe ? wireMat : machinedMat);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.z = -offset * 0.35;
+  group.add(rim);
 
-  const bodyGeo = new THREE.LatheGeometry(pts, 64);
-  const bodyMesh = new THREE.Mesh(bodyGeo, wireframe ? wireMat : machinedMat);
-  bodyMesh.rotation.x = Math.PI / 2;
-  group.add(bodyMesh);
+  // Dark sand-cast center web plate
+  const web = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.13, 1.13, 0.38, 48),
+    wireframe ? wireMat : castMat
+  );
+  web.rotation.x = Math.PI / 2;
+  group.add(web);
 
-  // Inner dark sand-cast web ring
-  const webGeo = new THREE.CylinderGeometry(1.16, 1.16, 0.44, 48);
-  const webMesh = new THREE.Mesh(webGeo, wireframe ? wireMat : castMat);
-  webMesh.rotation.x = Math.PI / 2;
-  group.add(webMesh);
+  // Machined central shaft hub
+  const hubPts = [
+    new THREE.Vector2(0.34, -0.52),
+    new THREE.Vector2(0.62, -0.52),
+    new THREE.Vector2(0.62, 0.52),
+    new THREE.Vector2(0.34, 0.52),
+    new THREE.Vector2(0.34, -0.52),
+  ];
+  const hub = new THREE.Mesh(new THREE.LatheGeometry(hubPts, 48), wireframe ? wireMat : machinedMat);
+  hub.rotation.x = Math.PI / 2;
+  hub.position.z = offset * 0.65;
+  group.add(hub);
 
-  // 6 ventilation / lightening bores around web
-  const holeGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.5, 24);
+  // 6 lightening bore collars
+  const holeGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.44, 24);
   for (let i = 0; i < 6; i++) {
     const angle = (i / 6) * Math.PI * 2;
     const collar = new THREE.Mesh(holeGeo, wireframe ? wireMat : machinedMat);
     collar.rotation.x = Math.PI / 2;
-    collar.position.set(Math.cos(angle) * 0.88, Math.sin(angle) * 0.88, 0);
+    collar.position.set(Math.cos(angle) * 0.86, Math.sin(angle) * 0.86, offset * 0.25);
     group.add(collar);
   }
-
-  // Keyway collar on shaft bore
-  const keyGeo = new THREE.BoxGeometry(0.12, 0.14, 1.0);
-  const keyMesh = new THREE.Mesh(keyGeo, wireframe ? wireMat : castMat);
-  keyMesh.position.set(0, boreR + 0.02, 0);
-  group.add(keyMesh);
 
   return group;
 }
@@ -85,11 +80,13 @@ function buildFlywheelAssembly(
   castMat: THREE.MeshStandardMaterial,
   machinedMat: THREE.MeshStandardMaterial,
   wireMat: THREE.MeshBasicMaterial,
-  wireframe: boolean
+  wireframe: boolean,
+  exploded: boolean
 ) {
   const group = new THREE.Group();
+  const offset = exploded ? 0.5 : 0;
 
-  // Heavy outer inertia rim via LatheGeometry
+  // Split half A and half B separate slightly in exploded CAD view
   const rimPts = [
     new THREE.Vector2(1.22, -0.34),
     new THREE.Vector2(1.56, -0.34),
@@ -99,9 +96,9 @@ function buildFlywheelAssembly(
   ];
   const rim = new THREE.Mesh(new THREE.LatheGeometry(rimPts, 64), wireframe ? wireMat : machinedMat);
   rim.rotation.x = Math.PI / 2;
+  rim.position.z = -offset * 0.3;
   group.add(rim);
 
-  // Central machined hub
   const hubPts = [
     new THREE.Vector2(0.32, -0.44),
     new THREE.Vector2(0.58, -0.44),
@@ -111,9 +108,9 @@ function buildFlywheelAssembly(
   ];
   const hub = new THREE.Mesh(new THREE.LatheGeometry(hubPts, 48), wireframe ? wireMat : machinedMat);
   hub.rotation.x = Math.PI / 2;
+  hub.position.z = offset * 0.6;
   group.add(hub);
 
-  // 6 heavy cast-iron spokes
   const spokeGeo = new THREE.BoxGeometry(0.76, 0.19, 0.24);
   for (let i = 0; i < 6; i++) {
     const angle = (i / 6) * Math.PI * 2;
@@ -123,16 +120,15 @@ function buildFlywheelAssembly(
     group.add(spoke);
   }
 
-  // Split flange clamp bosses (top and bottom of split seam)
   const bossGeo = new THREE.BoxGeometry(0.34, 0.22, 0.78);
-  const boltGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.32, 12);
+  const boltGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.36, 12);
   [-1, 1].forEach((dir) => {
     const boss = new THREE.Mesh(bossGeo, wireframe ? wireMat : castMat);
-    boss.position.set(dir * 0.72, 0, 0);
+    boss.position.set(dir * 0.72, 0, offset * 0.25);
     group.add(boss);
 
     const bolt = new THREE.Mesh(boltGeo, wireframe ? wireMat : machinedMat);
-    bolt.position.set(dir * 0.72, 0, 0.22);
+    bolt.position.set(dir * 0.72, 0, 0.22 + offset * 0.6);
     group.add(bolt);
   });
 
@@ -143,40 +139,41 @@ function buildHubAssembly(
   castMat: THREE.MeshStandardMaterial,
   machinedMat: THREE.MeshStandardMaterial,
   wireMat: THREE.MeshBasicMaterial,
-  wireframe: boolean
+  wireframe: boolean,
+  exploded: boolean
 ) {
   const group = new THREE.Group();
+  const offset = exploded ? 0.55 : 0;
 
-  // Stepped flanged coupling body
   const pts = [
-    new THREE.Vector2(0.34, -0.62),
-    new THREE.Vector2(0.76, -0.62),
+    new THREE.Vector2(0.34, -0.6),
+    new THREE.Vector2(0.76, -0.6),
     new THREE.Vector2(0.76, -0.18),
     new THREE.Vector2(1.44, -0.18),
     new THREE.Vector2(1.44, 0.14),
     new THREE.Vector2(0.84, 0.14),
     new THREE.Vector2(0.84, 0.58),
     new THREE.Vector2(0.34, 0.58),
-    new THREE.Vector2(0.34, -0.62),
+    new THREE.Vector2(0.34, -0.6),
   ];
   const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), wireframe ? wireMat : machinedMat);
   body.rotation.x = Math.PI / 2;
   group.add(body);
 
-  // Sand-cast outer collar ring
-  const collarGeo = new THREE.CylinderGeometry(0.86, 0.86, 0.4, 48, 1, true);
-  const collar = new THREE.Mesh(collarGeo, wireframe ? wireMat : castMat);
+  const collar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.88, 0.88, 0.38, 48, 1, true),
+    wireframe ? wireMat : castMat
+  );
   collar.rotation.x = Math.PI / 2;
-  collar.position.z = 0.36;
+  collar.position.z = 0.36 + offset * 0.4;
   group.add(collar);
 
-  // 6 hex flange bolts
   const boltGeo = new THREE.CylinderGeometry(0.085, 0.085, 0.42, 6);
   for (let i = 0; i < 6; i++) {
     const angle = (i / 6) * Math.PI * 2;
     const bolt = new THREE.Mesh(boltGeo, wireframe ? wireMat : castMat);
     bolt.rotation.x = Math.PI / 2;
-    bolt.position.set(Math.cos(angle) * 1.14, Math.sin(angle) * 1.14, 0);
+    bolt.position.set(Math.cos(angle) * 1.14, Math.sin(angle) * 1.14, offset * 0.75);
     group.add(bolt);
   }
 
@@ -187,6 +184,8 @@ export function Foundry3DShowcase() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [activeModel, setActiveModel] = useState<ModelId>('pulley');
   const [wireframe, setWireframe] = useState(false);
+  const [exploded, setExploded] = useState(false);
+  const [zoomDistance, setZoomDistance] = useState(5.0);
   const [webglError, setWebglError] = useState(false);
 
   const activeMeta = MODELS.find((m) => m.id === activeModel) ?? MODELS[0];
@@ -208,62 +207,60 @@ export function Foundry3DShowcase() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.2;
 
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0.4, 0.6, 5.1);
+    camera.position.set(0.35, 0.55, zoomDistance);
     camera.lookAt(0, 0, 0);
 
-    // Industrial studio + foundry ember rim lighting
-    const hemiLight = new THREE.HemisphereLight(0xeef4ff, 0x1c1917, 1.4);
+    const hemiLight = new THREE.HemisphereLight(0xf6f4ee, 0x1a1d21, 1.5);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
     keyLight.position.set(4, 6, 5);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x9fb4cc, 1.1);
+    const fillLight = new THREE.DirectionalLight(0xaab8c7, 1.2);
     fillLight.position.set(-5, 2, 3);
     scene.add(fillLight);
 
-    const emberRim = new THREE.PointLight(0xe86f1a, 4.5, 12);
-    emberRim.position.set(-2.5, -2.0, -2.5);
-    scene.add(emberRim);
+    const bronzeRim = new THREE.PointLight(0xd95d1f, 4.2, 12);
+    bronzeRim.position.set(-2.5, -2.0, -2.5);
+    scene.add(bronzeRim);
 
     const castMat = new THREE.MeshStandardMaterial({
-      color: 0x2a2d34,
-      metalness: 0.72,
-      roughness: 0.56,
+      color: 0x2a2f36,
+      metalness: 0.74,
+      roughness: 0.54,
     });
     const machinedMat = new THREE.MeshStandardMaterial({
-      color: 0xc2c8d1,
-      metalness: 0.9,
-      roughness: 0.24,
+      color: 0xcbd1d9,
+      metalness: 0.92,
+      roughness: 0.2,
     });
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xe86f1a,
+      color: 0xd95d1f,
       wireframe: true,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.8,
     });
 
     const assembly =
       activeModel === 'pulley'
-        ? buildPulleyAssembly(castMat, machinedMat, wireMat, wireframe)
+        ? buildPulleyAssembly(castMat, machinedMat, wireMat, wireframe, exploded)
         : activeModel === 'flywheel'
-          ? buildFlywheelAssembly(castMat, machinedMat, wireMat, wireframe)
-          : buildHubAssembly(castMat, machinedMat, wireMat, wireframe);
+          ? buildFlywheelAssembly(castMat, machinedMat, wireMat, wireframe, exploded)
+          : buildHubAssembly(castMat, machinedMat, wireMat, wireframe, exploded);
 
-    assembly.rotation.x = 0.28;
+    assembly.rotation.x = 0.3;
     assembly.rotation.y = -0.45;
     scene.add(assembly);
 
-    // Precision CAD reference ring beneath part
-    const gridRingGeo = new THREE.RingGeometry(1.75, 1.77, 72);
+    const gridRingGeo = new THREE.RingGeometry(1.78, 1.8, 72);
     const gridRingMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
@@ -278,8 +275,7 @@ export function Foundry3DShowcase() {
     let isDragging = false;
     let prevX = 0;
     let prevY = 0;
-    let velY = 0.0045;
-    let velX = 0;
+    let velY = 0.004;
 
     const canvas = renderer.domElement;
     canvas.style.touchAction = 'none';
@@ -297,10 +293,8 @@ export function Foundry3DShowcase() {
       const dy = e.clientY - prevY;
       prevX = e.clientX;
       prevY = e.clientY;
-      velY = dx * 0.008;
-      velX = dy * 0.006;
-      assembly.rotation.y += velY;
-      assembly.rotation.x = Math.max(-1.2, Math.min(1.2, assembly.rotation.x + velX));
+      assembly.rotation.y += dx * 0.008;
+      assembly.rotation.x = Math.max(-1.2, Math.min(1.2, assembly.rotation.x + dy * 0.006));
     };
 
     const onPointerUp = (e: PointerEvent) => {
@@ -309,7 +303,6 @@ export function Foundry3DShowcase() {
         canvas.releasePointerCapture(e.pointerId);
       }
       velY = 0.004;
-      velX = 0;
     };
 
     canvas.addEventListener('pointerdown', onPointerDown);
@@ -355,9 +348,7 @@ export function Foundry3DShowcase() {
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointercancel', onPointerUp);
       scene.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
-          obj.geometry.dispose();
-        }
+        if (obj instanceof THREE.Mesh) obj.geometry.dispose();
       });
       castMat.dispose();
       machinedMat.dispose();
@@ -365,34 +356,65 @@ export function Foundry3DShowcase() {
       gridRingMat.dispose();
       renderer.dispose();
     };
-  }, [activeModel, wireframe]);
+  }, [activeModel, wireframe, exploded, zoomDistance]);
 
   return (
-    <div className="relative rounded-md border border-white/15 bg-graphite/90 overflow-hidden">
-      {/* Top engineering bar */}
-      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-obsidian/70">
-        <div className="flex items-center gap-2.5">
-          <Box className="w-4 h-4 text-ember" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/80">
-            Interactive 3D CAD Preview
+    <div className="rounded-[6px] border border-ink/15 bg-slatewood text-white overflow-hidden shadow-2xl">
+      {/* Top CAD Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-white/10 bg-ink">
+        <div className="flex items-center gap-2">
+          <Box className="w-4 h-4 text-ember shrink-0" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
+            3D CAD Inspection
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => setWireframe((w) => !w)}
-          className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border text-[11px] font-mono uppercase tracking-wider transition-colors ${
-            wireframe
-              ? 'border-ember bg-ember/15 text-ember'
-              : 'border-white/15 text-white/70 hover:text-white hover:border-white/30'
-          }`}
-        >
-          <Grid className="w-3.5 h-3.5" />
-          <span>{wireframe ? 'Solid View' : 'Wireframe'}</span>
-        </button>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setZoomDistance((z) => Math.max(3.6, +(z - 0.5).toFixed(1)))}
+            aria-label="Zoom in 3D model"
+            className="p-1.5 rounded-[4px] border border-white/15 text-white/75 hover:text-white hover:border-white/30"
+          >
+            <ZoomIn className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setZoomDistance((z) => Math.min(6.5, +(z + 0.5).toFixed(1)))}
+            aria-label="Zoom out 3D model"
+            className="p-1.5 rounded-[4px] border border-white/15 text-white/75 hover:text-white hover:border-white/30"
+          >
+            <ZoomOut className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setExploded((e) => !e)}
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border text-[11px] font-mono uppercase tracking-wider transition-colors ${
+              exploded
+                ? 'border-ember bg-ember/20 text-ember'
+                : 'border-white/15 text-white/75 hover:text-white hover:border-white/30'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>{exploded ? 'Assembled' : 'Explode'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setWireframe((w) => !w)}
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border text-[11px] font-mono uppercase tracking-wider transition-colors ${
+              wireframe
+                ? 'border-ember bg-ember/20 text-ember'
+                : 'border-white/15 text-white/75 hover:text-white hover:border-white/30'
+            }`}
+          >
+            <Grid className="w-3.5 h-3.5" />
+            <span>{wireframe ? 'Solid' : 'Wireframe'}</span>
+          </button>
+        </div>
       </div>
 
       {/* 3D Canvas */}
-      <div className="relative h-[320px] sm:h-[380px] lg:h-[420px] w-full foundry-grid">
+      <div className="relative h-[320px] sm:h-[380px] lg:h-[420px] w-full blueprint-grid-dark">
         {webglError ? (
           <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
             <img
@@ -401,7 +423,7 @@ export function Foundry3DShowcase() {
               className="h-48 w-48 object-cover rounded-[4px] border border-white/15 mb-4"
             />
             <p className="font-mono text-xs text-white/70">
-              {activeMeta.name} - {activeMeta.spec}
+              {activeMeta.name} | {activeMeta.spec}
             </p>
           </div>
         ) : (
@@ -412,19 +434,19 @@ export function Foundry3DShowcase() {
           />
         )}
 
-        <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-[11px] font-mono text-white/55">
-          <span className="inline-flex items-center gap-1.5 bg-obsidian/80 px-2.5 py-1 rounded-[4px] border border-white/10">
+        <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-[11px] font-mono text-white/65">
+          <span className="inline-flex items-center gap-1.5 bg-ink/85 px-2.5 py-1 rounded-[4px] border border-white/10">
             <RotateCw className="w-3 h-3 text-ember" />
-            Drag to inspect 360 deg
+            Drag 360 deg
           </span>
-          <span className="bg-obsidian/80 px-2.5 py-1 rounded-[4px] border border-white/10 tabular-nums">
+          <span className="bg-ink/85 px-2.5 py-1 rounded-[4px] border border-white/10 tabular-nums">
             {activeMeta.spec}
           </span>
         </div>
       </div>
 
       {/* Part Switcher */}
-      <div className="grid grid-cols-3 border-t border-white/10 bg-obsidian/80 divide-x divide-white/10">
+      <div className="grid grid-cols-3 border-t border-white/10 bg-ink divide-x divide-white/10">
         {MODELS.map((model) => {
           const selected = model.id === activeModel;
           return (
@@ -439,7 +461,7 @@ export function Foundry3DShowcase() {
               }`}
             >
               <span className="font-mono text-[10px] text-ember block">{model.code}</span>
-              <span className="text-xs sm:text-sm font-semibold block truncate mt-0.5 sm:hidden">
+              <span className="text-xs font-semibold block truncate mt-0.5 sm:hidden">
                 {model.shortName}
               </span>
               <span className="hidden sm:block text-sm font-semibold truncate mt-0.5">
