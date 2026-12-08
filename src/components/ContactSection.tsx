@@ -184,22 +184,24 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
+              <div className="space-y-4 pt-4 border-t border-white/10">
                 <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-ember shrink-0 mt-1" />
                   <div>
                     <p className="font-mono text-[11px] text-white/55 uppercase tracking-wider">
                       Phone
                     </p>
-                    {COMPANY.contact.phones.map((ph) => (
-                      <a
-                        key={ph.display}
-                        href={ph.href}
-                        className="text-sm text-white hover:text-ember transition-colors block mt-1 tabular-nums"
-                      >
-                        {ph.display}
-                      </a>
-                    ))}
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+                      {COMPANY.contact.phones.map((ph) => (
+                        <a
+                          key={ph.display}
+                          href={ph.href}
+                          className="text-sm text-white hover:text-ember transition-colors tabular-nums"
+                        >
+                          {ph.display}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -209,15 +211,17 @@ export function ContactSection({
                     <p className="font-mono text-[11px] text-white/55 uppercase tracking-wider">
                       Email
                     </p>
-                    {COMPANY.contact.emails.map((em) => (
-                      <a
-                        key={em}
-                        href={`mailto:${em}`}
-                        className="text-sm text-white hover:text-ember transition-colors block mt-1 break-all"
-                      >
-                        {em}
-                      </a>
-                    ))}
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+                      {COMPANY.contact.emails.map((em) => (
+                        <a
+                          key={em}
+                          href={`mailto:${em}`}
+                          className="text-sm text-white hover:text-ember transition-colors whitespace-nowrap"
+                        >
+                          {em}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

@@ -439,7 +439,8 @@ export function AdminPage() {
             />
             <div className="min-w-0">
               <p className="font-display text-sm sm:text-base font-bold truncate text-ink">
-                Chirag Casting Portal
+                <span className="sm:hidden">Product Portal</span>
+                <span className="hidden sm:inline">Chirag Casting Portal</span>
               </p>
               <p className="font-mono text-[10px] text-alloy truncate">
                 {previewMode ? 'Local Mode' : sessionEmail}
