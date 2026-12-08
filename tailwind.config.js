@@ -4,16 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        abyss: '#05070B',
-        steelpanel: '#0D121B',
-        chromeline: '#1C2636',
-        ice: '#F6F8FB',
-        frost: '#FFFFFF',
-        iceborder: '#DCE3EC',
-        ink: '#0B0F17',
-        cobalt: '#2563EB',
-        laser: '#38BDF8',
-        slateink: '#526071',
+        spatialbg: '#0B1218',
+        spatialpanel: '#121C24',
+        spatialborder: 'rgba(255, 255, 255, 0.14)',
+        limestone: '#EFECE6',
+        stoneborder: '#D6D1C6',
+        glassmist: '#E9ECE9',
+        ink: '#111519',
+        mutedink: '#535D68',
+        tealforge: '#0D9488',
+        mintglow: '#2DD4BF',
+        oceanslate: '#0284C7',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],

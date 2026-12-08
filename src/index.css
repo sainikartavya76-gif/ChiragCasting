@@ -5,7 +5,7 @@
 @layer base {
   html,
   body {
-    background-color: #05070B;
+    background-color: #0B1218;
     color: #FFFFFF;
     scroll-behavior: smooth;
     overflow-x: clip;
@@ -17,18 +17,33 @@
   }
 }
 
-.cad-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
-  background-size: 56px 56px;
+.spatial-backdrop {
+  background:
+    radial-gradient(ellipse 80% 60% at 25% 15%, rgba(13, 148, 136, 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 75%, rgba(2, 132, 199, 0.14), transparent 60%),
+    linear-gradient(160deg, #091015 0%, #101A22 50%, #0B131A 100%);
 }
 
-.cad-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(11, 15, 23, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 15, 23, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
+.glass-mist-backdrop {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(13, 148, 136, 0.1), transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(2, 132, 199, 0.09), transparent 45%),
+    linear-gradient(180deg, #EAECE8 0%, #F2F0EB 100%);
+}
+
+.spatial-glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.frosted-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 36px -14px rgba(17, 21, 25, 0.1);
 }
 
 .tabular-nums {

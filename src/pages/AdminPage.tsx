@@ -328,8 +328,8 @@ export function AdminPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-ice text-ink flex items-center justify-center">
-        <p className="font-mono text-sm text-slateink">Checking session...</p>
+      <div className="min-h-screen bg-limestone text-ink flex items-center justify-center">
+        <p className="font-mono text-sm text-mutedink">Checking session...</p>
       </div>
     );
   }
@@ -338,23 +338,23 @@ export function AdminPage() {
 
   if (!isAuthorized) {
     return (
-      <div className="min-h-screen bg-ice text-ink flex flex-col justify-center px-4 py-12 cad-grid-light">
-        <div className="mx-auto w-full max-w-md rounded-[6px] bg-white border border-iceborder p-6 sm:p-8 shadow-lg">
-          <div className="flex items-center justify-between gap-3 pb-5 border-b border-iceborder">
+      <div className="min-h-screen bg-limestone text-ink flex flex-col justify-center px-4 py-12 glass-mist-backdrop">
+        <div className="mx-auto w-full max-w-md rounded-[6px] bg-white border border-stoneborder p-6 sm:p-8 shadow-lg">
+          <div className="flex items-center justify-between gap-3 pb-5 border-b border-stoneborder">
             <div className="flex items-center gap-3">
               <img
                 src="/logo.png"
                 alt="Chirag Casting"
-                className="h-10 w-10 rounded-[50%] object-cover bg-white border border-iceborder"
+                className="h-10 w-10 rounded-[50%] object-cover bg-white border border-stoneborder"
               />
               <div>
                 <h1 className="font-display text-lg font-bold text-ink">Owner Product Portal</h1>
-                <p className="font-mono text-[11px] text-slateink">{COMPANY.name}</p>
+                <p className="font-mono text-[11px] text-mutedink">{COMPANY.name}</p>
               </div>
             </div>
             <Link
               to="/"
-              className="text-xs font-mono text-slateink hover:text-cobalt inline-flex items-center gap-1 whitespace-nowrap"
+              className="text-xs font-mono text-mutedink hover:text-tealforge inline-flex items-center gap-1 whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Site
@@ -363,8 +363,8 @@ export function AdminPage() {
 
           {!isSupabaseConfigured ? (
             <div className="mt-6 space-y-4">
-              <div className="rounded-[4px] border border-cobalt/35 bg-cobalt/10 p-4 text-xs text-ink leading-relaxed">
-                <p className="font-semibold text-cobalt mb-1">Local Browser Mode Ready</p>
+              <div className="rounded-[4px] border border-tealforge/35 bg-tealforge/10 p-4 text-xs text-ink leading-relaxed">
+                <p className="font-semibold text-tealforge mb-1">Local Browser Mode Ready</p>
                 <p>
                   You can add products, upload photos from phone/PC, and test everything right now
                   (saved in browser). Add <code className="font-mono">VITE_SUPABASE_URL</code> &amp;{' '}
@@ -375,7 +375,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={() => setPreviewMode(true)}
-                className="w-full py-3 rounded-[4px] bg-ink text-sm font-semibold text-white hover:bg-cobalt transition-colors"
+                className="w-full py-3 rounded-[4px] bg-ink text-sm font-semibold text-white hover:bg-tealforge transition-colors"
               >
                 Open Product &amp; Photo Uploader
               </button>
@@ -392,7 +392,7 @@ export function AdminPage() {
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   placeholder="manoj@chiragcasting.com"
-                  className="w-full rounded-[4px] bg-white border border-iceborder px-3.5 py-3 text-sm text-ink outline-none focus:border-cobalt"
+                  className="w-full rounded-[4px] bg-white border border-stoneborder px-3.5 py-3 text-sm text-ink outline-none focus:border-tealforge"
                 />
               </div>
               <div>
@@ -405,7 +405,7 @@ export function AdminPage() {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full rounded-[4px] bg-white border border-iceborder px-3.5 py-3 text-sm text-ink outline-none focus:border-cobalt"
+                  className="w-full rounded-[4px] bg-white border border-stoneborder px-3.5 py-3 text-sm text-ink outline-none focus:border-tealforge"
                 />
               </div>
               {loginError && (
@@ -416,7 +416,7 @@ export function AdminPage() {
               <button
                 type="submit"
                 disabled={signingIn}
-                className="w-full py-3 rounded-[4px] bg-ink text-sm font-semibold text-white hover:bg-cobalt disabled:opacity-60 transition-colors"
+                className="w-full py-3 rounded-[4px] bg-ink text-sm font-semibold text-white hover:bg-tealforge disabled:opacity-60 transition-colors"
               >
                 {signingIn ? 'Signing in...' : 'Sign In to Manage Products'}
               </button>
@@ -428,21 +428,21 @@ export function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ice text-ink">
-      <header className="sticky top-0 z-30 border-b border-iceborder bg-white/95 backdrop-blur-md">
+    <div className="min-h-screen bg-limestone text-ink">
+      <header className="sticky top-0 z-30 border-b border-stoneborder bg-white/95 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/logo.png"
               alt="Chirag Casting"
-              className="h-9 w-9 rounded-[50%] object-cover bg-white border border-iceborder shrink-0"
+              className="h-9 w-9 rounded-[50%] object-cover bg-white border border-stoneborder shrink-0"
             />
             <div className="min-w-0">
               <p className="font-display text-sm sm:text-base font-bold truncate text-ink">
                 <span className="sm:hidden">Product Portal</span>
                 <span className="hidden sm:inline">Chirag Casting Portal</span>
               </p>
-              <p className="font-mono text-[10px] text-slateink truncate">
+              <p className="font-mono text-[10px] text-mutedink truncate">
                 {previewMode ? 'Local Mode' : sessionEmail}
               </p>
             </div>
@@ -451,14 +451,14 @@ export function AdminPage() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/"
-              className="whitespace-nowrap px-3 py-2 rounded-[4px] border border-iceborder bg-white text-xs font-semibold text-ink hover:border-ink/40"
+              className="whitespace-nowrap px-3 py-2 rounded-[4px] border border-stoneborder bg-white text-xs font-semibold text-ink hover:border-ink/40"
             >
               View Website
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] border border-iceborder bg-white text-xs font-semibold text-ink/80 hover:text-cobalt hover:border-cobalt"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] border border-stoneborder bg-white text-xs font-semibold text-ink/80 hover:text-tealforge hover:border-tealforge"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Logout</span>
@@ -468,7 +468,7 @@ export function AdminPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-iceborder">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-stoneborder">
           <div className="flex gap-2">
             <button
               type="button"
@@ -476,7 +476,7 @@ export function AdminPage() {
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] text-sm font-semibold border transition-colors ${
                 tab === 'products'
                   ? 'bg-ink text-white border-ink'
-                  : 'bg-white text-ink/75 border-iceborder hover:text-ink'
+                  : 'bg-white text-ink/75 border-stoneborder hover:text-ink'
               }`}
             >
               <Package className="w-4 h-4" />
@@ -488,7 +488,7 @@ export function AdminPage() {
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] text-sm font-semibold border transition-colors ${
                 tab === 'enquiries'
                   ? 'bg-ink text-white border-ink'
-                  : 'bg-white text-ink/75 border-iceborder hover:text-ink'
+                  : 'bg-white text-ink/75 border-stoneborder hover:text-ink'
               }`}
             >
               <FileText className="w-4 h-4" />
@@ -502,9 +502,9 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={handleResetLocalDefaults}
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[4px] border border-iceborder bg-white text-xs font-semibold text-ink hover:border-ink/40"
+                  className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[4px] border border-stoneborder bg-white text-xs font-semibold text-ink hover:border-ink/40"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-slateink" />
+                  <RotateCcw className="w-3.5 h-3.5 text-mutedink" />
                   <span>Reset Defaults</span>
                 </button>
               )}
@@ -513,16 +513,16 @@ export function AdminPage() {
                   type="button"
                   onClick={handleSeedDefaultProducts}
                   disabled={busy}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-iceborder bg-white text-xs font-semibold text-ink hover:border-cobalt"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-stoneborder bg-white text-xs font-semibold text-ink hover:border-tealforge"
                 >
-                  <Database className="w-4 h-4 text-cobalt" />
+                  <Database className="w-4 h-4 text-tealforge" />
                   <span>Import Default 14 Products</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={openNewProductForm}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-cobalt text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-tealforge text-sm font-semibold text-white hover:bg-teal-700 transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Product + Photo</span>
@@ -532,12 +532,12 @@ export function AdminPage() {
         </div>
 
         {statusMsg && (
-          <div className="mt-4 px-4 py-3 rounded-[4px] bg-white border border-cobalt/50 text-sm text-ink flex items-center justify-between">
+          <div className="mt-4 px-4 py-3 rounded-[4px] bg-white border border-tealforge/50 text-sm text-ink flex items-center justify-between">
             <span>{statusMsg}</span>
             <button
               type="button"
               onClick={() => setStatusMsg('')}
-              className="text-xs font-mono text-slateink hover:text-ink"
+              className="text-xs font-mono text-mutedink hover:text-ink"
             >
               Close
             </button>
@@ -547,16 +547,16 @@ export function AdminPage() {
         {showForm && (
           <form
             onSubmit={handleSaveProduct}
-            className="mt-6 rounded-[6px] bg-white border border-cobalt/50 p-5 sm:p-6 space-y-4 shadow-md"
+            className="mt-6 rounded-[6px] bg-white border border-tealforge/50 p-5 sm:p-6 space-y-4 shadow-md"
           >
-            <div className="flex items-center justify-between border-b border-iceborder pb-3">
+            <div className="flex items-center justify-between border-b border-stoneborder pb-3">
               <h2 className="font-display text-lg font-bold text-ink">
                 {editingId ? 'Edit Product' : 'Add New Product'}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="text-xs font-mono text-slateink hover:text-ink"
+                className="text-xs font-mono text-mutedink hover:text-ink"
               >
                 Cancel
               </button>
@@ -567,7 +567,7 @@ export function AdminPage() {
                 <label className="block text-xs font-semibold text-ink/80 mb-2">
                   Product Photo *
                 </label>
-                <label className="block aspect-square rounded-[6px] border-2 border-dashed border-iceborder bg-white overflow-hidden cursor-pointer hover:border-cobalt transition-colors relative">
+                <label className="block aspect-square rounded-[6px] border-2 border-dashed border-stoneborder bg-white overflow-hidden cursor-pointer hover:border-tealforge transition-colors relative">
                   {prodPreview ? (
                     <img
                       src={prodPreview}
@@ -576,11 +576,11 @@ export function AdminPage() {
                     />
                   ) : (
                     <div className="h-full w-full flex flex-col items-center justify-center p-4 text-center text-ink/70">
-                      <Camera className="w-8 h-8 text-cobalt mb-2" />
+                      <Camera className="w-8 h-8 text-tealforge mb-2" />
                       <span className="text-xs font-semibold text-ink">
                         Tap to Upload / Take Photo
                       </span>
-                      <span className="text-[11px] text-slateink mt-1">
+                      <span className="text-[11px] text-mutedink mt-1">
                         JPG, PNG, WEBP supported
                       </span>
                     </div>
@@ -593,7 +593,7 @@ export function AdminPage() {
                   />
                 </label>
                 {prodPreview && (
-                  <label className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt cursor-pointer hover:underline">
+                  <label className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-tealforge cursor-pointer hover:underline">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload Different Photo</span>
                     <input
@@ -617,7 +617,7 @@ export function AdminPage() {
                     value={prodName}
                     onChange={(e) => setProdName(e.target.value)}
                     placeholder="e.g. Heavy Duty CI V-Belt Pulley"
-                    className="w-full rounded-[4px] bg-white border border-iceborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cobalt"
+                    className="w-full rounded-[4px] bg-white border border-stoneborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-tealforge"
                   />
                 </div>
 
@@ -629,7 +629,7 @@ export function AdminPage() {
                     <select
                       value={prodCategory}
                       onChange={(e) => setProdCategory(e.target.value as ProductCategory)}
-                      className="w-full rounded-[4px] bg-white border border-iceborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cobalt"
+                      className="w-full rounded-[4px] bg-white border border-stoneborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-tealforge"
                     >
                       {PRODUCT_CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -647,7 +647,7 @@ export function AdminPage() {
                       value={prodMaterial}
                       onChange={(e) => setProdMaterial(e.target.value)}
                       placeholder="Cast Iron (CI) / Mild Steel"
-                      className="w-full rounded-[4px] bg-white border border-iceborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cobalt"
+                      className="w-full rounded-[4px] bg-white border border-stoneborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-tealforge"
                     />
                   </div>
                 </div>
@@ -661,7 +661,7 @@ export function AdminPage() {
                     value={prodSpecs}
                     onChange={(e) => setProdSpecs(e.target.value)}
                     placeholder="e.g. Custom bore sizes | +/- 0.05 mm"
-                    className="w-full rounded-[4px] bg-white border border-iceborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cobalt"
+                    className="w-full rounded-[4px] bg-white border border-stoneborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-tealforge"
                   />
                 </div>
 
@@ -674,7 +674,7 @@ export function AdminPage() {
                     value={prodDesc}
                     onChange={(e) => setProdDesc(e.target.value)}
                     placeholder="Where is this part used? Any key feature?"
-                    className="w-full rounded-[4px] bg-white border border-iceborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cobalt resize-none"
+                    className="w-full rounded-[4px] bg-white border border-stoneborder px-3.5 py-2.5 text-sm text-ink outline-none focus:border-tealforge resize-none"
                   />
                 </div>
 
@@ -682,7 +682,7 @@ export function AdminPage() {
                   <button
                     type="submit"
                     disabled={busy}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-ink text-sm font-semibold text-white hover:bg-cobalt disabled:opacity-60 transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-ink text-sm font-semibold text-white hover:bg-tealforge disabled:opacity-60 transition-colors"
                   >
                     <Check className="w-4 h-4" />
                     <span>{busy ? 'Saving...' : editingId ? 'Save Changes' : 'Publish Product'}</span>
@@ -690,7 +690,7 @@ export function AdminPage() {
                   <button
                     type="button"
                     onClick={() => setShowForm(false)}
-                    className="px-4 py-3 rounded-[4px] border border-iceborder bg-white text-sm text-ink/75 hover:text-ink"
+                    className="px-4 py-3 rounded-[4px] border border-stoneborder bg-white text-sm text-ink/75 hover:text-ink"
                   >
                     Cancel
                   </button>
@@ -706,10 +706,10 @@ export function AdminPage() {
               <div
                 key={p.id}
                 className={`rounded-[6px] bg-white border overflow-hidden flex flex-col ${
-                  p.is_active ? 'border-iceborder' : 'border-iceborder opacity-60'
+                  p.is_active ? 'border-stoneborder' : 'border-stoneborder opacity-60'
                 }`}
               >
-                <div className="aspect-[16/10] bg-white relative overflow-hidden border-b border-iceborder">
+                <div className="aspect-[16/10] bg-white relative overflow-hidden border-b border-stoneborder">
                   <img
                     src={p.image_url}
                     alt={p.name}
@@ -724,10 +724,10 @@ export function AdminPage() {
                     </span>
                   )}
                   <label
-                    className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] bg-ink/90 text-white text-[11px] font-semibold cursor-pointer hover:bg-cobalt transition-colors"
+                    className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] bg-ink/90 text-white text-[11px] font-semibold cursor-pointer hover:bg-tealforge transition-colors"
                     title="Upload new photo for this product"
                   >
-                    <Camera className="w-3.5 h-3.5 text-laser" />
+                    <Camera className="w-3.5 h-3.5 text-tealforge" />
                     <span>New Photo</span>
                     <input
                       type="file"
@@ -740,7 +740,7 @@ export function AdminPage() {
 
                 <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
-                    <p className="font-mono text-[10px] uppercase text-cobalt font-semibold">
+                    <p className="font-mono text-[10px] uppercase text-tealforge font-semibold">
                       {p.category}
                     </p>
                     <h3 className="font-display text-base font-bold text-ink mt-0.5">
@@ -749,20 +749,20 @@ export function AdminPage() {
                     <p className="text-xs text-ink/70 mt-1 line-clamp-2">{p.description}</p>
                   </div>
 
-                  <div className="pt-3 border-t border-iceborder flex items-center gap-2">
+                  <div className="pt-3 border-t border-stoneborder flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => openEditProductForm(p)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-[4px] bg-white border border-iceborder text-xs font-semibold text-ink hover:border-cobalt"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-[4px] bg-white border border-stoneborder text-xs font-semibold text-ink hover:border-tealforge"
                     >
-                      <Pencil className="w-3.5 h-3.5 text-cobalt" />
+                      <Pencil className="w-3.5 h-3.5 text-tealforge" />
                       <span>Edit</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleToggleActive(p)}
                       title={p.is_active ? 'Hide from website' : 'Show on website'}
-                      className="p-2 rounded-[4px] bg-white border border-iceborder text-ink/75 hover:text-ink"
+                      className="p-2 rounded-[4px] bg-white border border-stoneborder text-ink/75 hover:text-ink"
                     >
                       {p.is_active ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                     </button>
@@ -770,7 +770,7 @@ export function AdminPage() {
                       type="button"
                       onClick={() => handleDeleteProduct(p)}
                       title="Delete product"
-                      className="p-2 rounded-[4px] bg-white border border-iceborder text-red-600 hover:bg-red-50"
+                      className="p-2 rounded-[4px] bg-white border border-stoneborder text-red-600 hover:bg-red-50"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -784,9 +784,9 @@ export function AdminPage() {
         {tab === 'enquiries' && (
           <div className="mt-6 space-y-4">
             {enquiries.length === 0 ? (
-              <div className="rounded-[6px] bg-white border border-iceborder p-10 text-center">
+              <div className="rounded-[6px] bg-white border border-stoneborder p-10 text-center">
                 <p className="font-semibold text-ink">No enquiries logged yet.</p>
-                <p className="mt-1 text-xs text-slateink">
+                <p className="mt-1 text-xs text-mutedink">
                   Customer quote submissions from the website Contact Form appear here automatically.
                 </p>
               </div>
@@ -794,7 +794,7 @@ export function AdminPage() {
               enquiries.map((enq) => (
                 <div
                   key={enq.id}
-                  className="rounded-[6px] bg-white border border-iceborder p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="rounded-[6px] bg-white border border-stoneborder p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -802,7 +802,7 @@ export function AdminPage() {
                       <span
                         className={`px-2 py-0.5 rounded-[4px] font-mono text-[10px] uppercase ${
                           enq.status === 'new'
-                            ? 'bg-cobalt/15 text-cobalt'
+                            ? 'bg-tealforge/15 text-tealforge'
                             : enq.status === 'quoted'
                               ? 'bg-emerald-100 text-emerald-800'
                               : 'bg-black/10 text-ink/70'
@@ -811,12 +811,12 @@ export function AdminPage() {
                         {enq.status}
                       </span>
                       {enq.product_interest && (
-                        <span className="px-2 py-0.5 rounded-[4px] bg-white border border-iceborder font-mono text-[10px] text-ink">
+                        <span className="px-2 py-0.5 rounded-[4px] bg-white border border-stoneborder font-mono text-[10px] text-ink">
                           {enq.product_interest}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slateink tabular-nums">
+                    <p className="text-xs text-mutedink tabular-nums">
                       {enq.phone} | {enq.email}
                     </p>
                     <p className="text-sm text-ink/85 whitespace-pre-line">{enq.message}</p>
@@ -825,7 +825,7 @@ export function AdminPage() {
                         href={enq.drawing_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-cobalt hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-tealforge hover:underline"
                       >
                         View Attached Drawing
                       </a>
@@ -835,9 +835,9 @@ export function AdminPage() {
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <a
                       href={`tel:${enq.phone}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] bg-white border border-iceborder text-xs font-semibold text-ink hover:border-cobalt"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[4px] bg-white border border-stoneborder text-xs font-semibold text-ink hover:border-tealforge"
                     >
-                      <Phone className="w-3.5 h-3.5 text-cobalt" />
+                      <Phone className="w-3.5 h-3.5 text-tealforge" />
                       <span>Call</span>
                     </a>
                     <a
@@ -855,7 +855,7 @@ export function AdminPage() {
                         handleEnquiryStatus(enq.id, e.target.value as Enquiry['status'])
                       }
                       aria-label="Update enquiry status"
-                      className="px-2.5 py-2 rounded-[4px] bg-white border border-iceborder text-xs text-ink outline-none"
+                      className="px-2.5 py-2 rounded-[4px] bg-white border border-stoneborder text-xs text-ink outline-none"
                     >
                       <option value="new">New</option>
                       <option value="quoted">Quoted</option>
