@@ -1,0 +1,454 @@
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { Box, Grid, RotateCw } from 'lucide-react';
+
+type ModelId = 'pulley' | 'flywheel' | 'hub';
+
+const MODELS: { id: ModelId; code: string; name: string; shortName: string; spec: string }[] = [
+  { id: 'pulley', code: '01', name: 'Multi-Groove Pulley', shortName: 'Pulley', spec: 'Grey CI | +/- 0.05 mm Bore' },
+  { id: 'flywheel', code: '02', name: 'CI Split Flywheel', shortName: 'Flywheel', spec: 'Balanced Rim | Up to 500 kg' },
+  { id: 'hub', code: '03', name: 'Machined Drive Hub', shortName: 'Drive Hub', spec: 'CI / MS | 6-Bolt Flange' },
+];
+
+function buildPulleyAssembly(
+  castMat: THREE.MeshStandardMaterial,
+  machinedMat: THREE.MeshStandardMaterial,
+  wireMat: THREE.MeshBasicMaterial,
+  wireframe: boolean
+) {
+  const group = new THREE.Group();
+
+  // Lathe profile for realistic 4-groove V-belt pulley cross-section
+  const pts: THREE.Vector2[] = [];
+  const boreR = 0.34;
+  const hubR = 0.62;
+  const webR = 1.18;
+  const rimR = 1.48;
+
+  pts.push(new THREE.Vector2(boreR, -0.48));
+  pts.push(new THREE.Vector2(hubR, -0.48));
+  pts.push(new THREE.Vector2(hubR, -0.24));
+  pts.push(new THREE.Vector2(webR, -0.24));
+  pts.push(new THREE.Vector2(webR, -0.46));
+  pts.push(new THREE.Vector2(rimR, -0.46));
+
+  // 4 machined V-grooves along outer rim
+  const grooves = 4;
+  const startY = -0.4;
+  const pitch = 0.22;
+  for (let i = 0; i < grooves; i++) {
+    const y0 = startY + i * pitch;
+    pts.push(new THREE.Vector2(rimR, y0));
+    pts.push(new THREE.Vector2(rimR - 0.16, y0 + pitch * 0.42));
+    pts.push(new THREE.Vector2(rimR, y0 + pitch * 0.84));
+  }
+
+  pts.push(new THREE.Vector2(rimR, 0.46));
+  pts.push(new THREE.Vector2(webR, 0.46));
+  pts.push(new THREE.Vector2(webR, 0.24));
+  pts.push(new THREE.Vector2(hubR, 0.24));
+  pts.push(new THREE.Vector2(hubR, 0.48));
+  pts.push(new THREE.Vector2(boreR, 0.48));
+  pts.push(new THREE.Vector2(boreR, -0.48));
+
+  const bodyGeo = new THREE.LatheGeometry(pts, 64);
+  const bodyMesh = new THREE.Mesh(bodyGeo, wireframe ? wireMat : machinedMat);
+  bodyMesh.rotation.x = Math.PI / 2;
+  group.add(bodyMesh);
+
+  // Inner dark sand-cast web ring
+  const webGeo = new THREE.CylinderGeometry(1.16, 1.16, 0.44, 48);
+  const webMesh = new THREE.Mesh(webGeo, wireframe ? wireMat : castMat);
+  webMesh.rotation.x = Math.PI / 2;
+  group.add(webMesh);
+
+  // 6 ventilation / lightening bores around web
+  const holeGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.5, 24);
+  for (let i = 0; i < 6; i++) {
+    const angle = (i / 6) * Math.PI * 2;
+    const collar = new THREE.Mesh(holeGeo, wireframe ? wireMat : machinedMat);
+    collar.rotation.x = Math.PI / 2;
+    collar.position.set(Math.cos(angle) * 0.88, Math.sin(angle) * 0.88, 0);
+    group.add(collar);
+  }
+
+  // Keyway collar on shaft bore
+  const keyGeo = new THREE.BoxGeometry(0.12, 0.14, 1.0);
+  const keyMesh = new THREE.Mesh(keyGeo, wireframe ? wireMat : castMat);
+  keyMesh.position.set(0, boreR + 0.02, 0);
+  group.add(keyMesh);
+
+  return group;
+}
+
+function buildFlywheelAssembly(
+  castMat: THREE.MeshStandardMaterial,
+  machinedMat: THREE.MeshStandardMaterial,
+  wireMat: THREE.MeshBasicMaterial,
+  wireframe: boolean
+) {
+  const group = new THREE.Group();
+
+  // Heavy outer inertia rim via LatheGeometry
+  const rimPts = [
+    new THREE.Vector2(1.22, -0.34),
+    new THREE.Vector2(1.56, -0.34),
+    new THREE.Vector2(1.56, 0.34),
+    new THREE.Vector2(1.22, 0.34),
+    new THREE.Vector2(1.22, -0.34),
+  ];
+  const rim = new THREE.Mesh(new THREE.LatheGeometry(rimPts, 64), wireframe ? wireMat : machinedMat);
+  rim.rotation.x = Math.PI / 2;
+  group.add(rim);
+
+  // Central machined hub
+  const hubPts = [
+    new THREE.Vector2(0.32, -0.44),
+    new THREE.Vector2(0.58, -0.44),
+    new THREE.Vector2(0.58, 0.44),
+    new THREE.Vector2(0.32, 0.44),
+    new THREE.Vector2(0.32, -0.44),
+  ];
+  const hub = new THREE.Mesh(new THREE.LatheGeometry(hubPts, 48), wireframe ? wireMat : machinedMat);
+  hub.rotation.x = Math.PI / 2;
+  group.add(hub);
+
+  // 6 heavy cast-iron spokes
+  const spokeGeo = new THREE.BoxGeometry(0.76, 0.19, 0.24);
+  for (let i = 0; i < 6; i++) {
+    const angle = (i / 6) * Math.PI * 2;
+    const spoke = new THREE.Mesh(spokeGeo, wireframe ? wireMat : castMat);
+    spoke.position.set(Math.cos(angle) * 0.9, Math.sin(angle) * 0.9, 0);
+    spoke.rotation.z = angle;
+    group.add(spoke);
+  }
+
+  // Split flange clamp bosses (top and bottom of split seam)
+  const bossGeo = new THREE.BoxGeometry(0.34, 0.22, 0.78);
+  const boltGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.32, 12);
+  [-1, 1].forEach((dir) => {
+    const boss = new THREE.Mesh(bossGeo, wireframe ? wireMat : castMat);
+    boss.position.set(dir * 0.72, 0, 0);
+    group.add(boss);
+
+    const bolt = new THREE.Mesh(boltGeo, wireframe ? wireMat : machinedMat);
+    bolt.position.set(dir * 0.72, 0, 0.22);
+    group.add(bolt);
+  });
+
+  return group;
+}
+
+function buildHubAssembly(
+  castMat: THREE.MeshStandardMaterial,
+  machinedMat: THREE.MeshStandardMaterial,
+  wireMat: THREE.MeshBasicMaterial,
+  wireframe: boolean
+) {
+  const group = new THREE.Group();
+
+  // Stepped flanged coupling body
+  const pts = [
+    new THREE.Vector2(0.34, -0.62),
+    new THREE.Vector2(0.76, -0.62),
+    new THREE.Vector2(0.76, -0.18),
+    new THREE.Vector2(1.44, -0.18),
+    new THREE.Vector2(1.44, 0.14),
+    new THREE.Vector2(0.84, 0.14),
+    new THREE.Vector2(0.84, 0.58),
+    new THREE.Vector2(0.34, 0.58),
+    new THREE.Vector2(0.34, -0.62),
+  ];
+  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), wireframe ? wireMat : machinedMat);
+  body.rotation.x = Math.PI / 2;
+  group.add(body);
+
+  // Sand-cast outer collar ring
+  const collarGeo = new THREE.CylinderGeometry(0.86, 0.86, 0.4, 48, 1, true);
+  const collar = new THREE.Mesh(collarGeo, wireframe ? wireMat : castMat);
+  collar.rotation.x = Math.PI / 2;
+  collar.position.z = 0.36;
+  group.add(collar);
+
+  // 6 hex flange bolts
+  const boltGeo = new THREE.CylinderGeometry(0.085, 0.085, 0.42, 6);
+  for (let i = 0; i < 6; i++) {
+    const angle = (i / 6) * Math.PI * 2;
+    const bolt = new THREE.Mesh(boltGeo, wireframe ? wireMat : castMat);
+    bolt.rotation.x = Math.PI / 2;
+    bolt.position.set(Math.cos(angle) * 1.14, Math.sin(angle) * 1.14, 0);
+    group.add(bolt);
+  }
+
+  return group;
+}
+
+export function Foundry3DShowcase() {
+  const mountRef = useRef<HTMLDivElement | null>(null);
+  const [activeModel, setActiveModel] = useState<ModelId>('pulley');
+  const [wireframe, setWireframe] = useState(false);
+  const [webglError, setWebglError] = useState(false);
+
+  const activeMeta = MODELS.find((m) => m.id === activeModel) ?? MODELS[0];
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      setWebglError(true);
+      return;
+    }
+
+    const width = container.clientWidth || 440;
+    const height = container.clientHeight || 420;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+    camera.position.set(0.4, 0.6, 5.1);
+    camera.lookAt(0, 0, 0);
+
+    // Industrial studio + foundry ember rim lighting
+    const hemiLight = new THREE.HemisphereLight(0xeef4ff, 0x1c1917, 1.4);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(4, 6, 5);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x9fb4cc, 1.1);
+    fillLight.position.set(-5, 2, 3);
+    scene.add(fillLight);
+
+    const emberRim = new THREE.PointLight(0xe86f1a, 4.5, 12);
+    emberRim.position.set(-2.5, -2.0, -2.5);
+    scene.add(emberRim);
+
+    const castMat = new THREE.MeshStandardMaterial({
+      color: 0x2a2d34,
+      metalness: 0.72,
+      roughness: 0.56,
+    });
+    const machinedMat = new THREE.MeshStandardMaterial({
+      color: 0xc2c8d1,
+      metalness: 0.9,
+      roughness: 0.24,
+    });
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: 0xe86f1a,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.75,
+    });
+
+    const assembly =
+      activeModel === 'pulley'
+        ? buildPulleyAssembly(castMat, machinedMat, wireMat, wireframe)
+        : activeModel === 'flywheel'
+          ? buildFlywheelAssembly(castMat, machinedMat, wireMat, wireframe)
+          : buildHubAssembly(castMat, machinedMat, wireMat, wireframe);
+
+    assembly.rotation.x = 0.28;
+    assembly.rotation.y = -0.45;
+    scene.add(assembly);
+
+    // Precision CAD reference ring beneath part
+    const gridRingGeo = new THREE.RingGeometry(1.75, 1.77, 72);
+    const gridRingMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.14,
+      side: THREE.DoubleSide,
+    });
+    const gridRing = new THREE.Mesh(gridRingGeo, gridRingMat);
+    gridRing.rotation.x = Math.PI / 2;
+    gridRing.position.y = -1.62;
+    scene.add(gridRing);
+
+    let isDragging = false;
+    let prevX = 0;
+    let prevY = 0;
+    let velY = 0.0045;
+    let velX = 0;
+
+    const canvas = renderer.domElement;
+    canvas.style.touchAction = 'none';
+
+    const onPointerDown = (e: PointerEvent) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      velY = dx * 0.008;
+      velX = dy * 0.006;
+      assembly.rotation.y += velY;
+      assembly.rotation.x = Math.max(-1.2, Math.min(1.2, assembly.rotation.x + velX));
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      isDragging = false;
+      if (canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+      velY = 0.004;
+      velX = 0;
+    };
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+
+    let resizeRaf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        if (!container) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+    };
+
+    const ro = new ResizeObserver(onResize);
+    ro.observe(container);
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rafId = 0;
+
+    const animate = () => {
+      rafId = requestAnimationFrame(animate);
+      if (!isDragging && !prefersReducedMotion) {
+        assembly.rotation.y += velY;
+      }
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(resizeRaf);
+      ro.disconnect();
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('pointercancel', onPointerUp);
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
+        }
+      });
+      castMat.dispose();
+      machinedMat.dispose();
+      wireMat.dispose();
+      gridRingMat.dispose();
+      renderer.dispose();
+    };
+  }, [activeModel, wireframe]);
+
+  return (
+    <div className="relative rounded-md border border-white/15 bg-graphite/90 overflow-hidden">
+      {/* Top engineering bar */}
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-obsidian/70">
+        <div className="flex items-center gap-2.5">
+          <Box className="w-4 h-4 text-ember" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/80">
+            Interactive 3D CAD Preview
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setWireframe((w) => !w)}
+          className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border text-[11px] font-mono uppercase tracking-wider transition-colors ${
+            wireframe
+              ? 'border-ember bg-ember/15 text-ember'
+              : 'border-white/15 text-white/70 hover:text-white hover:border-white/30'
+          }`}
+        >
+          <Grid className="w-3.5 h-3.5" />
+          <span>{wireframe ? 'Solid View' : 'Wireframe'}</span>
+        </button>
+      </div>
+
+      {/* 3D Canvas */}
+      <div className="relative h-[320px] sm:h-[380px] lg:h-[420px] w-full foundry-grid">
+        {webglError ? (
+          <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
+            <img
+              src="/images/3.jpg"
+              alt="Precision machined V-belt pulley"
+              className="h-48 w-48 object-cover rounded-[4px] border border-white/15 mb-4"
+            />
+            <p className="font-mono text-xs text-white/70">
+              {activeMeta.name} - {activeMeta.spec}
+            </p>
+          </div>
+        ) : (
+          <div
+            ref={mountRef}
+            className="h-full w-full cursor-grab active:cursor-grabbing"
+            aria-label="Interactive 3D machined casting component"
+          />
+        )}
+
+        <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-[11px] font-mono text-white/55">
+          <span className="inline-flex items-center gap-1.5 bg-obsidian/80 px-2.5 py-1 rounded-[4px] border border-white/10">
+            <RotateCw className="w-3 h-3 text-ember" />
+            Drag to inspect 360 deg
+          </span>
+          <span className="bg-obsidian/80 px-2.5 py-1 rounded-[4px] border border-white/10 tabular-nums">
+            {activeMeta.spec}
+          </span>
+        </div>
+      </div>
+
+      {/* Part Switcher */}
+      <div className="grid grid-cols-3 border-t border-white/10 bg-obsidian/80 divide-x divide-white/10">
+        {MODELS.map((model) => {
+          const selected = model.id === activeModel;
+          return (
+            <button
+              key={model.id}
+              type="button"
+              onClick={() => setActiveModel(model.id)}
+              className={`px-3 py-3 text-left transition-colors ${
+                selected
+                  ? 'bg-ember/15 text-white border-b-2 border-b-ember'
+                  : 'text-white/60 hover:text-white hover:bg-white/[0.03]'
+              }`}
+            >
+              <span className="font-mono text-[10px] text-ember block">{model.code}</span>
+              <span className="text-xs sm:text-sm font-semibold block truncate mt-0.5 sm:hidden">
+                {model.shortName}
+              </span>
+              <span className="hidden sm:block text-sm font-semibold truncate mt-0.5">
+                {model.name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
