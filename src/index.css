@@ -5,8 +5,8 @@
 @layer base {
   html,
   body {
-    background-color: #F3F1EC;
-    color: #101316;
+    background-color: #05070B;
+    color: #FFFFFF;
     scroll-behavior: smooth;
     overflow-x: clip;
   }
@@ -17,18 +17,18 @@
   }
 }
 
-.blueprint-grid-light {
+.cad-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(16, 19, 22, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 19, 22, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.blueprint-grid-dark {
+.cad-grid-light {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(11, 15, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 15, 23, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 .tabular-nums {

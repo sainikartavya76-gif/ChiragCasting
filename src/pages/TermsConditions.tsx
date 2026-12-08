@@ -6,13 +6,13 @@ import { Footer } from '../components/Footer';
 
 export function TermsConditions() {
   return (
-    <div className="min-h-screen bg-titanium text-ink flex flex-col">
+    <div className="min-h-screen bg-ice text-ink flex flex-col">
       <Navbar />
       <main className="flex-1 pt-28 pb-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-bronze hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cobalt hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
@@ -21,11 +21,11 @@ export function TermsConditions() {
           <h1 className="mt-6 font-display text-3xl sm:text-4xl font-bold text-ink">
             Terms &amp; Conditions
           </h1>
-          <p className="mt-2 font-mono text-xs text-alloy">
+          <p className="mt-2 font-mono text-xs text-slateink">
             Last updated: December 2026 | {COMPANY.name} ({COMPANY.domain})
           </p>
 
-          <div className="mt-8 space-y-6 text-sm sm:text-base text-ink/80 leading-relaxed bg-bone border border-hairline rounded-[6px] p-6 sm:p-8">
+          <div className="mt-8 space-y-6 text-sm sm:text-base text-ink/80 leading-relaxed bg-white border border-iceborder rounded-[6px] p-6 sm:p-8">
             <section>
               <h2 className="font-display text-lg font-bold text-ink">1. Scope of Catalog &amp; Quotations</h2>
               <p className="mt-2">

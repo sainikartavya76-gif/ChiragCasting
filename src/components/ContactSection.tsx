@@ -139,36 +139,35 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="bg-ink text-white py-20 sm:py-28 border-t border-white/10">
+    <section id="contact" className="bg-abyss text-white py-20 sm:py-28 border-t border-chromeline cad-grid-dark">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-ember block">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-laser block">
             04 / Request For Quotation
           </span>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.06]">
             {COMPANY.contact.enquiryHeading}
           </h2>
           <p className="mt-4 text-white/65 text-base">
-            Share your part dimensions, grade (CI or MS), and batch quantity. Attach a drawing or photo if available.
+            Share your part dimensions, grade (CI or MS), and batch quantity. Attach a CAD drawing or sample photo if available.
           </p>
         </div>
 
         <div className="mt-12 grid lg:grid-cols-12 gap-8">
-          {/* Contact Details & Map */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="rounded-[6px] bg-slatewood border border-white/10 p-6 space-y-5">
+            <div className="rounded-[6px] bg-steelpanel border border-chromeline p-6 space-y-5">
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-ember shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-laser shrink-0 mt-0.5" />
                 <div className="space-y-3">
                   <div>
-                    <p className="font-mono text-[11px] font-semibold text-ember uppercase tracking-wider">
+                    <p className="font-mono text-[11px] font-semibold text-laser uppercase tracking-wider">
                       Factory (Foundry &amp; Machining)
                     </p>
                     <a
                       href={COMPANY.contact.mapsLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-white hover:text-ember transition-colors leading-relaxed block mt-0.5"
+                      className="text-sm text-white hover:text-laser transition-colors leading-relaxed block mt-0.5"
                     >
                       {COMPANY.contact.factoryAddress}
                     </a>
@@ -184,9 +183,9 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-white/10">
+              <div className="space-y-4 pt-4 border-t border-chromeline">
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-ember shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-laser shrink-0 mt-1" />
                   <div>
                     <p className="font-mono text-[11px] text-white/55 uppercase tracking-wider">
                       Phone
@@ -196,7 +195,7 @@ export function ContactSection({
                         <a
                           key={ph.display}
                           href={ph.href}
-                          className="text-sm text-white hover:text-ember transition-colors tabular-nums"
+                          className="text-sm text-white hover:text-laser transition-colors tabular-nums"
                         >
                           {ph.display}
                         </a>
@@ -206,7 +205,7 @@ export function ContactSection({
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-ember shrink-0 mt-1" />
+                  <Mail className="w-4 h-4 text-laser shrink-0 mt-1" />
                   <div className="min-w-0">
                     <p className="font-mono text-[11px] text-white/55 uppercase tracking-wider">
                       Email
@@ -216,7 +215,7 @@ export function ContactSection({
                         <a
                           key={em}
                           href={`mailto:${em}`}
-                          className="text-sm text-white hover:text-ember transition-colors whitespace-nowrap"
+                          className="text-sm text-white hover:text-laser transition-colors whitespace-nowrap"
                         >
                           {em}
                         </a>
@@ -226,8 +225,8 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-4 border-t border-white/10">
-                <Clock className="w-4 h-4 text-ember shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 pt-4 border-t border-chromeline">
+                <Clock className="w-4 h-4 text-laser shrink-0 mt-0.5" />
                 <div>
                   <p className="font-mono text-[11px] text-white/55 uppercase tracking-wider">
                     Working Hours
@@ -237,7 +236,7 @@ export function ContactSection({
               </div>
             </div>
 
-            <div className="rounded-[6px] overflow-hidden border border-white/10 min-h-[250px] flex-1 relative bg-slatewood">
+            <div className="rounded-[6px] overflow-hidden border border-chromeline min-h-[250px] flex-1 relative bg-steelpanel">
               <iframe
                 title="Chirag Casting Factory Location - Ajitgarh, Sikar"
                 src={COMPANY.contact.mapsEmbed}
@@ -249,18 +248,17 @@ export function ContactSection({
                 href={COMPANY.contact.mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute bottom-3 right-3 px-3 py-1.5 rounded-[4px] bg-ink/90 border border-white/20 text-xs font-semibold text-white hover:border-ember transition-colors"
+                className="absolute bottom-3 right-3 px-3 py-1.5 rounded-[4px] bg-abyss/90 border border-chromeline text-xs font-semibold text-white hover:border-laser transition-colors"
               >
                 Open Google Maps
               </a>
             </div>
           </div>
 
-          {/* Enquiry Form */}
-          <div className="lg:col-span-7 rounded-[6px] bg-slatewood border border-white/10 p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-[6px] bg-steelpanel border border-chromeline p-6 sm:p-8">
             {submitted ? (
               <div className="flex flex-col items-center justify-center text-center py-16">
-                <div className="h-14 w-14 rounded-[4px] bg-bronze flex items-center justify-center">
+                <div className="h-14 w-14 rounded-[4px] bg-cobalt flex items-center justify-center">
                   <Check className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="mt-6 font-display text-2xl font-bold text-white">
@@ -272,7 +270,7 @@ export function ContactSection({
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-6 px-4 py-2.5 rounded-[4px] border border-white/20 text-xs font-semibold text-white hover:bg-white/5"
+                  className="mt-6 px-4 py-2.5 rounded-[4px] border border-chromeline text-xs font-semibold text-white hover:border-laser"
                 >
                   Send Another Enquiry
                 </button>
@@ -280,9 +278,9 @@ export function ContactSection({
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 {selectedProduct && (
-                  <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-[4px] bg-bronze/20 border border-ember/40 text-xs text-white">
+                  <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-[4px] bg-cobalt/20 border border-laser/40 text-xs text-white">
                     <span>
-                      Selected Product: <strong className="text-ember">{selectedProduct}</strong>
+                      Selected Product: <strong className="text-laser">{selectedProduct}</strong>
                     </span>
                     <button
                       type="button"
@@ -307,7 +305,7 @@ export function ContactSection({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full rounded-[4px] bg-ink border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
+                      className="w-full rounded-[4px] bg-abyss border border-chromeline px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-laser transition-colors"
                     />
                   </div>
                   <div>
@@ -321,7 +319,7 @@ export function ContactSection({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 9XXXX XXXXX"
-                      className="w-full rounded-[4px] bg-ink border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
+                      className="w-full rounded-[4px] bg-abyss border border-chromeline px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-laser transition-colors"
                     />
                   </div>
                 </div>
@@ -337,7 +335,7 @@ export function ContactSection({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-[4px] bg-ink border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember transition-colors"
+                    className="w-full rounded-[4px] bg-abyss border border-chromeline px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-laser transition-colors"
                   />
                 </div>
 
@@ -352,7 +350,7 @@ export function ContactSection({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Part name, cast grade (CI / MS), weight, batch quantity..."
-                    className="w-full rounded-[4px] bg-ink border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-ember resize-none transition-colors"
+                    className="w-full rounded-[4px] bg-abyss border border-chromeline px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-laser resize-none transition-colors"
                   />
                 </div>
 
@@ -362,15 +360,15 @@ export function ContactSection({
                   </label>
                   <label
                     htmlFor="enq-drawing"
-                    className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-[4px] border border-dashed border-white/20 bg-ink/70 text-xs text-white/75 hover:border-ember cursor-pointer transition-colors"
+                    className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-[4px] border border-dashed border-chromeline bg-abyss/80 text-xs text-white/75 hover:border-laser cursor-pointer transition-colors"
                   >
                     <span className="inline-flex items-center gap-2 truncate">
-                      <FileUp className="w-4 h-4 text-ember shrink-0" />
+                      <FileUp className="w-4 h-4 text-laser shrink-0" />
                       <span className="truncate">
                         {drawingFile ? drawingFile.name : 'Upload PDF, JPG, PNG, DWG, or STEP file'}
                       </span>
                     </span>
-                    <span className="font-mono text-[10px] uppercase text-ember shrink-0">Browse</span>
+                    <span className="font-mono text-[10px] uppercase text-laser shrink-0">Browse</span>
                   </label>
                   <input
                     id="enq-drawing"
@@ -390,7 +388,7 @@ export function ContactSection({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[4px] text-sm font-semibold text-white bg-bronze hover:bg-ember disabled:opacity-60 transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[4px] text-sm font-semibold text-white bg-cobalt hover:bg-blue-500 disabled:opacity-60 transition-colors"
                 >
                   <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
                   <ArrowUpRight className="w-4 h-4" />

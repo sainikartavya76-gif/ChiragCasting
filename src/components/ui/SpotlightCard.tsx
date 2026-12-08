@@ -37,19 +37,19 @@ type Settings = {
 
 const THEMES: Record<'dark' | 'light', Palette> = {
   dark: {
-    surface: '#111418',
-    border: 'rgba(255, 255, 255, 0.1)',
-    shadow: '0 20px 40px -24px rgba(0, 0, 0, 0.55)',
-    light: '#e86f1a',
+    surface: '#0D121B',
+    border: 'rgba(56, 189, 248, 0.14)',
+    shadow: '0 20px 40px -24px rgba(0, 0, 0, 0.65)',
+    light: '#38bdf8',
     fill: 0.75,
     edge: 0.9
   },
   light: {
     surface: '#ffffff',
-    border: 'rgba(16, 19, 22, 0.12)',
-    shadow: '0 1px 2px rgba(16, 19, 22, 0.04), 0 12px 32px -18px rgba(16, 19, 22, 0.14)',
-    light: '#b84a14',
-    fill: 0.22,
+    border: 'rgba(11, 15, 23, 0.12)',
+    shadow: '0 1px 2px rgba(11, 15, 23, 0.04), 0 14px 32px -18px rgba(37, 99, 235, 0.14)',
+    light: '#2563eb',
+    fill: 0.2,
     edge: 0.65
   }
 };

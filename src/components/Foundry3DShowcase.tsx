@@ -228,25 +228,25 @@ export function Foundry3DShowcase() {
     fillLight.position.set(-5, 2, 3);
     scene.add(fillLight);
 
-    const bronzeRim = new THREE.PointLight(0xd95d1f, 4.2, 12);
+    const bronzeRim = new THREE.PointLight(0x38bdf8, 4.5, 12);
     bronzeRim.position.set(-2.5, -2.0, -2.5);
     scene.add(bronzeRim);
 
     const castMat = new THREE.MeshStandardMaterial({
-      color: 0x2a2f36,
-      metalness: 0.74,
-      roughness: 0.54,
+      color: 0x1e2736,
+      metalness: 0.78,
+      roughness: 0.48,
     });
     const machinedMat = new THREE.MeshStandardMaterial({
-      color: 0xcbd1d9,
-      metalness: 0.92,
-      roughness: 0.2,
+      color: 0xd5dee8,
+      metalness: 0.94,
+      roughness: 0.18,
     });
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xd95d1f,
+      color: 0x38bdf8,
       wireframe: true,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.85,
     });
 
     const assembly =
@@ -359,13 +359,13 @@ export function Foundry3DShowcase() {
   }, [activeModel, wireframe, exploded, zoomDistance]);
 
   return (
-    <div className="rounded-[6px] border border-ink/15 bg-slatewood text-white overflow-hidden shadow-2xl">
+    <div className="rounded-[6px] border border-chromeline bg-steelpanel text-white overflow-hidden">
       {/* Top CAD Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-white/10 bg-ink">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-chromeline bg-abyss">
         <div className="flex items-center gap-2">
-          <Box className="w-4 h-4 text-ember shrink-0" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
-            3D CAD Inspection
+          <Box className="w-4 h-4 text-laser shrink-0" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/85">
+            3D CAD Component Inspector
           </span>
         </div>
 
@@ -374,7 +374,7 @@ export function Foundry3DShowcase() {
             type="button"
             onClick={() => setZoomDistance((z) => Math.max(3.6, +(z - 0.5).toFixed(1)))}
             aria-label="Zoom in 3D model"
-            className="p-1.5 rounded-[4px] border border-white/15 text-white/75 hover:text-white hover:border-white/30"
+            className="p-1.5 rounded-[4px] border border-chromeline text-white/75 hover:text-white hover:border-laser"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
@@ -382,7 +382,7 @@ export function Foundry3DShowcase() {
             type="button"
             onClick={() => setZoomDistance((z) => Math.min(6.5, +(z + 0.5).toFixed(1)))}
             aria-label="Zoom out 3D model"
-            className="p-1.5 rounded-[4px] border border-white/15 text-white/75 hover:text-white hover:border-white/30"
+            className="p-1.5 rounded-[4px] border border-chromeline text-white/75 hover:text-white hover:border-laser"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
@@ -391,8 +391,8 @@ export function Foundry3DShowcase() {
             onClick={() => setExploded((e) => !e)}
             className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border text-[11px] font-mono uppercase tracking-wider transition-colors ${
               exploded
-                ? 'border-ember bg-ember/20 text-ember'
-                : 'border-white/15 text-white/75 hover:text-white hover:border-white/30'
+                ? 'border-laser bg-cobalt/25 text-laser'
+                : 'border-chromeline text-white/75 hover:text-white hover:border-white/30'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -403,8 +403,8 @@ export function Foundry3DShowcase() {
             onClick={() => setWireframe((w) => !w)}
             className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border text-[11px] font-mono uppercase tracking-wider transition-colors ${
               wireframe
-                ? 'border-ember bg-ember/20 text-ember'
-                : 'border-white/15 text-white/75 hover:text-white hover:border-white/30'
+                ? 'border-laser bg-cobalt/25 text-laser'
+                : 'border-chromeline text-white/75 hover:text-white hover:border-white/30'
             }`}
           >
             <Grid className="w-3.5 h-3.5" />
@@ -414,13 +414,13 @@ export function Foundry3DShowcase() {
       </div>
 
       {/* 3D Canvas */}
-      <div className="relative h-[320px] sm:h-[380px] lg:h-[420px] w-full blueprint-grid-dark">
+      <div className="relative h-[320px] sm:h-[380px] lg:h-[420px] w-full cad-grid-dark">
         {webglError ? (
           <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
             <img
               src="/images/3.jpg"
               alt="Precision machined V-belt pulley"
-              className="h-48 w-48 object-cover rounded-[4px] border border-white/15 mb-4"
+              className="h-48 w-48 object-cover rounded-[4px] border border-chromeline mb-4"
             />
             <p className="font-mono text-xs text-white/70">
               {activeMeta.name} | {activeMeta.spec}
@@ -434,19 +434,19 @@ export function Foundry3DShowcase() {
           />
         )}
 
-        <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-[11px] font-mono text-white/65">
-          <span className="inline-flex items-center gap-1.5 bg-ink/85 px-2.5 py-1 rounded-[4px] border border-white/10">
-            <RotateCw className="w-3 h-3 text-ember" />
+        <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-[11px] font-mono text-white/70">
+          <span className="inline-flex items-center gap-1.5 bg-abyss/85 px-2.5 py-1 rounded-[4px] border border-chromeline">
+            <RotateCw className="w-3 h-3 text-laser" />
             Drag 360 deg
           </span>
-          <span className="bg-ink/85 px-2.5 py-1 rounded-[4px] border border-white/10 tabular-nums">
+          <span className="bg-abyss/85 px-2.5 py-1 rounded-[4px] border border-chromeline tabular-nums">
             {activeMeta.spec}
           </span>
         </div>
       </div>
 
       {/* Part Switcher */}
-      <div className="grid grid-cols-3 border-t border-white/10 bg-ink divide-x divide-white/10">
+      <div className="grid grid-cols-3 border-t border-chromeline bg-abyss divide-x divide-chromeline">
         {MODELS.map((model) => {
           const selected = model.id === activeModel;
           return (
@@ -456,11 +456,11 @@ export function Foundry3DShowcase() {
               onClick={() => setActiveModel(model.id)}
               className={`px-3 py-3 text-left transition-colors ${
                 selected
-                  ? 'bg-ember/15 text-white border-b-2 border-b-ember'
+                  ? 'bg-cobalt/20 text-white border-b-2 border-b-laser'
                   : 'text-white/60 hover:text-white hover:bg-white/[0.03]'
               }`}
             >
-              <span className="font-mono text-[10px] text-ember block">{model.code}</span>
+              <span className="font-mono text-[10px] text-laser block">{model.code}</span>
               <span className="text-xs font-semibold block truncate mt-0.5 sm:hidden">
                 {model.shortName}
               </span>

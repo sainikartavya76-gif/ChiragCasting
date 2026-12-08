@@ -4,15 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        titanium: '#F3F1EC',
-        bone: '#FAF9F6',
-        hairline: '#D6D2C9',
-        ink: '#101316',
-        slatewood: '#181C21',
-        gunmetal: '#232931',
-        bronze: '#B84A14',
-        ember: '#D95D1F',
-        alloy: '#49535E',
+        abyss: '#05070B',
+        steelpanel: '#0D121B',
+        chromeline: '#1C2636',
+        ice: '#F6F8FB',
+        frost: '#FFFFFF',
+        iceborder: '#DCE3EC',
+        ink: '#0B0F17',
+        cobalt: '#2563EB',
+        laser: '#38BDF8',
+        slateink: '#526071',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
