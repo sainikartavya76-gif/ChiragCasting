@@ -1,8 +1,11 @@
-export type ProductCategory =
-  | 'Pulleys & Flywheels'
-  | 'Agricultural & Thresher'
-  | 'Food & Kitchen'
-  | 'Industrial Machinery';
+export type ProductCategory = string;
+
+export const DEFAULT_PRODUCT_CATEGORIES = [
+  'Pulleys & Flywheels',
+  'Agricultural & Thresher',
+  'Food & Kitchen',
+  'Industrial Machinery',
+] as const;
 
 export interface Product {
   id: string;

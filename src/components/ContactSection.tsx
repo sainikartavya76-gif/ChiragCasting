@@ -139,55 +139,67 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="spatial-backdrop text-white py-20 sm:py-28 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-mintglow block">
+    <section id="contact" className="white-glass-stage text-ink py-20 sm:py-24 relative overflow-hidden border-t border-white/60">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          src="/images/4.jpg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover opacity-[0.30] blur-lg scale-105"
+        />
+        <div className="absolute -top-24 left-12 h-80 w-80 bg-cobalt/15 blur-3xl" />
+        <div className="absolute bottom-0 right-12 h-96 w-96 bg-ink/15 blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/25 to-slate-300/60" />
+      </div>
+      <div className="pointer-events-none absolute inset-0 grain-layer" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+        <div className="white-glass-strong rounded-[14px] p-6 sm:p-8 max-w-3xl">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cobalt block">
             04 / Request For Quotation
           </span>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.06]">
+          <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.06]">
             {COMPANY.contact.enquiryHeading}
           </h2>
-          <p className="mt-4 text-white/65 text-base">
+          <p className="mt-3 text-ash text-sm sm:text-base">
             Share your part dimensions, grade (CI or MS), and batch quantity. Attach a CAD drawing or sample photo if available.
           </p>
         </div>
 
-        <div className="mt-12 grid lg:grid-cols-12 gap-8">
+        <div className="mt-8 grid lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="rounded-[10px] spatial-glass p-6 space-y-5">
+            <div className="rounded-[14px] white-glass-strong p-6 space-y-5">
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-mintglow shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-cobalt shrink-0 mt-0.5" />
                 <div className="space-y-3">
                   <div>
-                    <p className="font-mono text-[11px] font-semibold text-mintglow uppercase tracking-wider">
+                    <p className="font-mono text-[11px] font-semibold text-cobalt uppercase tracking-wider">
                       Factory (Foundry &amp; Machining)
                     </p>
                     <a
                       href={COMPANY.contact.mapsLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-white hover:text-mintglow transition-colors leading-relaxed block mt-0.5"
+                      className="text-sm text-ink hover:text-cobalt transition-colors leading-relaxed block mt-0.5"
                     >
                       {COMPANY.contact.factoryAddress}
                     </a>
                   </div>
                   <div>
-                    <p className="font-mono text-[11px] font-semibold text-white/55 uppercase tracking-wider">
+                    <p className="font-mono text-[11px] font-semibold text-ash uppercase tracking-wider">
                       Jaipur Office
                     </p>
-                    <p className="text-sm text-white/90 leading-relaxed mt-0.5">
+                    <p className="text-sm text-ink/90 leading-relaxed mt-0.5">
                       {COMPANY.contact.officeAddress}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-white/10">
+              <div className="space-y-4 pt-4 border-t border-stone">
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-mintglow shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-cobalt shrink-0 mt-1" />
                   <div>
-                    <p className="font-mono text-[11px] text-white/55 uppercase tracking-wider">
+                    <p className="font-mono text-[11px] text-ash uppercase tracking-wider">
                       Phone
                     </p>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
@@ -195,7 +207,7 @@ export function ContactSection({
                         <a
                           key={ph.display}
                           href={ph.href}
-                          className="text-sm text-white hover:text-mintglow transition-colors tabular-nums"
+                          className="text-sm font-semibold text-ink hover:text-cobalt transition-colors tabular-nums"
                         >
                           {ph.display}
                         </a>
@@ -205,9 +217,9 @@ export function ContactSection({
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-mintglow shrink-0 mt-1" />
+                  <Mail className="w-4 h-4 text-cobalt shrink-0 mt-1" />
                   <div className="min-w-0">
-                    <p className="font-mono text-[11px] text-white/55 uppercase tracking-wider">
+                    <p className="font-mono text-[11px] text-ash uppercase tracking-wider">
                       Email
                     </p>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
@@ -215,7 +227,7 @@ export function ContactSection({
                         <a
                           key={em}
                           href={`mailto:${em}`}
-                          className="text-sm text-white hover:text-mintglow transition-colors whitespace-nowrap"
+                          className="text-sm font-medium text-ink hover:text-cobalt transition-colors whitespace-nowrap"
                         >
                           {em}
                         </a>
@@ -225,52 +237,54 @@ export function ContactSection({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-4 border-t border-white/10">
-                <Clock className="w-4 h-4 text-mintglow shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 pt-4 border-t border-stone">
+                <Clock className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-mono text-[11px] text-white/55 uppercase tracking-wider">
+                  <p className="font-mono text-[11px] text-ash uppercase tracking-wider">
                     Working Hours
                   </p>
-                  <p className="text-sm text-white mt-0.5">{COMPANY.contact.hours}</p>
+                  <p className="text-sm text-ink mt-0.5">{COMPANY.contact.hours}</p>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-[10px] overflow-hidden border border-white/15 min-h-[250px] flex-1 relative bg-spatialpanel">
-              <iframe
-                title="Chirag Casting Factory Location - Ajitgarh, Sikar"
-                src={COMPANY.contact.mapsEmbed}
-                className="w-full h-full min-h-[250px] block"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <a
-                href={COMPANY.contact.mapsLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute bottom-3 right-3 px-3 py-1.5 rounded-[6px] bg-spatialbg/90 border border-white/20 text-xs font-semibold text-white hover:border-mintglow transition-colors"
-              >
-                Open Google Maps
-              </a>
+            <div className="rounded-[14px] overflow-hidden white-glass p-2 min-h-[260px] flex-1 relative">
+              <div className="relative h-full w-full rounded-[10px] overflow-hidden border border-white/70">
+                <iframe
+                  title="Chirag Casting Factory Location - Ajitgarh, Sikar"
+                  src={COMPANY.contact.mapsEmbed}
+                  className="w-full h-full min-h-[250px] block"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <a
+                  href={COMPANY.contact.mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-3 right-3 px-3 py-1.5 rounded-[6px] white-glass-strong text-xs font-semibold text-ink hover:text-cobalt transition-colors"
+                >
+                  Open Google Maps
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-[10px] spatial-glass p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-[14px] white-glass-strong p-6 sm:p-8">
             {submitted ? (
               <div className="flex flex-col items-center justify-center text-center py-16">
-                <div className="h-14 w-14 rounded-[8px] bg-tealforge flex items-center justify-center">
+                <div className="h-14 w-14 rounded-[8px] bg-cobalt flex items-center justify-center">
                   <Check className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="mt-6 font-display text-2xl font-bold text-white">
+                <h3 className="mt-6 font-display text-2xl font-bold text-ink">
                   Enquiry Received
                 </h3>
-                <p className="mt-3 text-sm text-white/70 max-w-sm leading-relaxed">
+                <p className="mt-3 text-sm text-ash max-w-sm leading-relaxed">
                   Thank you. Our engineering team at Ajitgarh will review your specification and respond within 24 hours.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-6 px-4 py-2.5 rounded-[6px] border border-white/20 text-xs font-semibold text-white hover:border-mintglow"
+                  className="mt-6 px-4 py-2.5 rounded-[6px] border border-stone bg-alabaster text-xs font-semibold text-ink hover:border-cobalt"
                 >
                   Send Another Enquiry
                 </button>
@@ -278,15 +292,16 @@ export function ContactSection({
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 {selectedProduct && (
-                  <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-[6px] bg-tealforge/20 border border-mintglow/40 text-xs text-white">
+                  <div className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-[6px] bg-cobalt/10 border border-cobalt/30 text-xs text-ink">
                     <span>
-                      Selected Product: <strong className="text-mintglow">{selectedProduct}</strong>
+                      Selected Product:{' '}
+                      <strong className="text-cobalt">{selectedProduct}</strong>
                     </span>
                     <button
                       type="button"
                       onClick={onClearSelectedProduct}
                       aria-label="Clear selected product"
-                      className="text-white/70 hover:text-white"
+                      className="text-ash hover:text-ink"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -295,7 +310,7 @@ export function ContactSection({
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="enq-name" className="block text-xs font-semibold text-white/75 mb-2">
+                    <label htmlFor="enq-name" className="block text-xs font-semibold text-ink/80 mb-2">
                       Full Name *
                     </label>
                     <input
@@ -305,11 +320,11 @@ export function ContactSection({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full rounded-[6px] bg-black/30 border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-mintglow transition-colors"
+                      className="w-full rounded-[8px] bg-white/75 backdrop-blur-md border border-white/80 px-3.5 py-3 text-sm text-ink placeholder:text-ash/60 outline-none focus:border-cobalt transition-colors shadow-sm"
                     />
                   </div>
                   <div>
-                    <label htmlFor="enq-phone" className="block text-xs font-semibold text-white/75 mb-2">
+                    <label htmlFor="enq-phone" className="block text-xs font-semibold text-ink/80 mb-2">
                       Phone Number *
                     </label>
                     <input
@@ -319,13 +334,13 @@ export function ContactSection({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 9XXXX XXXXX"
-                      className="w-full rounded-[6px] bg-black/30 border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-mintglow transition-colors"
+                      className="w-full rounded-[8px] bg-white/75 backdrop-blur-md border border-white/80 px-3.5 py-3 text-sm text-ink placeholder:text-ash/60 outline-none focus:border-cobalt transition-colors shadow-sm"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="enq-email" className="block text-xs font-semibold text-white/75 mb-2">
+                  <label htmlFor="enq-email" className="block text-xs font-semibold text-ink/80 mb-2">
                     Email Address *
                   </label>
                   <input
@@ -335,12 +350,12 @@ export function ContactSection({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-[6px] bg-black/30 border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-mintglow transition-colors"
+                    className="w-full rounded-[8px] bg-white/75 backdrop-blur-md border border-white/80 px-3.5 py-3 text-sm text-ink placeholder:text-ash/60 outline-none focus:border-cobalt transition-colors shadow-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="enq-message" className="block text-xs font-semibold text-white/75 mb-2">
+                  <label htmlFor="enq-message" className="block text-xs font-semibold text-ink/80 mb-2">
                     Requirement / Part Specification *
                   </label>
                   <textarea
@@ -350,25 +365,27 @@ export function ContactSection({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Part name, cast grade (CI / MS), weight, batch quantity..."
-                    className="w-full rounded-[6px] bg-black/30 border border-white/15 px-3.5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-mintglow resize-none transition-colors"
+                    className="w-full rounded-[8px] bg-white/75 backdrop-blur-md border border-white/80 px-3.5 py-3 text-sm text-ink placeholder:text-ash/60 outline-none focus:border-cobalt resize-none transition-colors shadow-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="enq-drawing" className="block text-xs font-semibold text-white/75 mb-2">
+                  <label htmlFor="enq-drawing" className="block text-xs font-semibold text-ink/80 mb-2">
                     Attach Drawing / Sample Photo (Optional, max 10 MB)
                   </label>
                   <label
                     htmlFor="enq-drawing"
-                    className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-[6px] border border-dashed border-white/20 bg-black/25 text-xs text-white/75 hover:border-mintglow cursor-pointer transition-colors"
+                    className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-[8px] border border-dashed border-ink/25 bg-white/65 backdrop-blur-md text-xs text-ash hover:border-cobalt cursor-pointer transition-colors"
                   >
                     <span className="inline-flex items-center gap-2 truncate">
-                      <FileUp className="w-4 h-4 text-mintglow shrink-0" />
+                      <FileUp className="w-4 h-4 text-cobalt shrink-0" />
                       <span className="truncate">
                         {drawingFile ? drawingFile.name : 'Upload PDF, JPG, PNG, DWG, or STEP file'}
                       </span>
                     </span>
-                    <span className="font-mono text-[10px] uppercase text-mintglow shrink-0">Browse</span>
+                    <span className="font-mono text-[10px] uppercase text-cobalt font-semibold shrink-0">
+                      Browse
+                    </span>
                   </label>
                   <input
                     id="enq-drawing"
@@ -380,7 +397,7 @@ export function ContactSection({
                 </div>
 
                 {errorMsg && (
-                  <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-[6px] px-3 py-2">
+                  <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-[6px] px-3 py-2">
                     {errorMsg}
                   </p>
                 )}
@@ -388,7 +405,7 @@ export function ContactSection({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] text-sm font-semibold text-white bg-tealforge hover:bg-teal-500 disabled:opacity-60 transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[8px] text-sm font-semibold text-white bg-ink hover:bg-cobalt disabled:opacity-60 transition-colors"
                 >
                   <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
                   <ArrowUpRight className="w-4 h-4" />
