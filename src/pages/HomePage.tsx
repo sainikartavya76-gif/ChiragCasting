@@ -59,6 +59,10 @@ export function HomePage() {
     };
   }, []);
 
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
+
   const handleSelectForQuote = useCallback((productName: string) => {
     setSelectedQuoteProduct(productName);
     const el = document.getElementById('contact');
@@ -69,7 +73,7 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <IntroPreloader onComplete={() => setIntroDone(true)} />
+      <IntroPreloader onComplete={handleIntroComplete} />
       <Navbar />
 
       <main>

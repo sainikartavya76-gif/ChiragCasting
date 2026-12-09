@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface IntroPreloaderProps {
   onComplete?: () => void;
@@ -21,11 +21,13 @@ export function isIntroAlreadySeen() {
 export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
   const [exiting, setExiting] = useState(false);
   const [done, setDone] = useState(() => introPlayedInSpa);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     if (introPlayedInSpa) {
       setDone(true);
-      onComplete?.();
+      onCompleteRef.current?.();
       return;
     }
 
@@ -33,27 +35,26 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
     if (prefersReduced) {
       introPlayedInSpa = true;
       setDone(true);
-      onComplete?.();
+      onCompleteRef.current?.();
       return;
     }
 
-    introPlayedInSpa = true;
-
-    // 3.9s pure GPU-composited timeline without 60fps setState loops
+    // Never cancel on parent re-renders (e.g., Supabase fetchProducts completion at ~450ms)
     const exitTimer = window.setTimeout(() => {
       setExiting(true);
-    }, 3900);
+    }, 4200);
 
     const doneTimer = window.setTimeout(() => {
+      introPlayedInSpa = true;
       setDone(true);
-      onComplete?.();
-    }, 4550);
+      onCompleteRef.current?.();
+    }, 4850);
 
     return () => {
       window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [onComplete]);
+  }, []);
 
   if (done) return null;
 
@@ -61,11 +62,10 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
     <div
       role="status"
       aria-label="Chirag Casting"
-      className={`fixed inset-0 z-[9999] white-glass-stage text-ink overflow-hidden transition-all duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[9999] white-glass-stage text-ink overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         exiting ? 'opacity-0 -translate-y-full pointer-events-none' : 'opacity-100 translate-y-0'
       }`}
     >
-      {/* Pre-softened backdrop without live CSS filter thrash */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-slate-200/70 via-white/40 to-blue-100/60" />
 
       {/* Discreet Skip Action */}
@@ -73,10 +73,11 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
         <button
           type="button"
           onClick={() => {
+            introPlayedInSpa = true;
             setExiting(true);
             window.setTimeout(() => {
               setDone(true);
-              onComplete?.();
+              onCompleteRef.current?.();
             }, 350);
           }}
           className="px-4 py-2 rounded-[8px] white-glass-tile text-[11px] font-mono uppercase tracking-[0.18em] text-ink/80 hover:text-cobalt transition-colors"
@@ -91,7 +92,6 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
           className="white-glass-tile rounded-[22px] px-7 py-12 sm:px-16 sm:py-16 max-w-3xl w-full text-center relative"
           style={{ animation: 'blurRise 0.6s cubic-bezier(0.16,1,0.3,1) both' }}
         >
-          {/* Smooth single-pass light sheen across the glass tile */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/65 to-transparent will-change-transform"
@@ -149,11 +149,11 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
         </div>
       </div>
 
-      {/* Smooth 60fps CSS-composited progress line (zero React re-renders) */}
+      {/* Smooth 60fps CSS-composited progress line */}
       <div className="absolute left-0 right-0 bottom-0 h-[3px] bg-ink/10">
         <div
           className="h-full origin-left bg-cobalt will-change-transform"
-          style={{ animation: 'progressFill 3.9s linear forwards' }}
+          style={{ animation: 'progressFill 4.2s linear forwards' }}
         />
       </div>
     </div>
