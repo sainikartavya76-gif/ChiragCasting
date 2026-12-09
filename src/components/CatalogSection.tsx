@@ -48,10 +48,10 @@ export function CatalogSection({
     <section id="catalog" className="white-glass-stage text-ink py-20 sm:py-28 relative overflow-hidden border-t border-stone">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <img
-          src="/images/C.png"
+          src="/images/C.jpg"
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover opacity-[0.34] blur-md scale-105"
+          className="w-full h-full object-cover opacity-[0.34] blur-sm scale-105"
         />
         <div className="absolute -top-24 right-10 h-96 w-96 bg-cobalt/20 blur-3xl" />
         <div className="absolute bottom-10 left-0 h-80 w-80 bg-ink/20 blur-3xl" />
@@ -166,7 +166,8 @@ export function CatalogSection({
                   <img
                     src={product.image_url}
                     alt={product.name}
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute top-2.5 left-2.5 px-2 py-1 rounded-[5px] bg-white/90 backdrop-blur-md text-ink border border-white font-mono text-[10px] uppercase tracking-wider shadow-sm">

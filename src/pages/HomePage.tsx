@@ -76,10 +76,10 @@ export function HomePage() {
         <section id="home" className="white-glass-stage pt-6 pb-16 sm:pt-10 sm:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <img
-              src="/images/A.png"
+              src="/images/A.jpg"
               alt=""
               aria-hidden="true"
-              className="w-full h-full object-cover opacity-[0.36] blur-md scale-105"
+              className="w-full h-full object-cover opacity-[0.36] blur-sm scale-105"
             />
             <div className="absolute -top-24 -left-24 h-96 w-96 bg-cobalt/20 blur-3xl" />
             <div className="absolute bottom-0 right-0 h-[420px] w-[420px] bg-ink/20 blur-3xl" />
@@ -240,7 +240,7 @@ export function HomePage() {
               src="/images/2.jpg"
               alt=""
               aria-hidden="true"
-              className="w-full h-full object-cover opacity-[0.30] blur-lg scale-105"
+              className="w-full h-full object-cover opacity-[0.30] blur-sm scale-105"
             />
             <div className="absolute top-12 right-12 h-80 w-80 bg-cobalt/15 blur-3xl" />
             <div className="absolute bottom-16 left-10 h-96 w-96 bg-ink/15 blur-3xl" />
@@ -311,7 +311,8 @@ export function HomePage() {
                         <img
                           src={cap.image}
                           alt={cap.title}
-                          loading="lazy"
+                          loading="eager"
+                          decoding="async"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </button>
@@ -377,7 +378,8 @@ export function HomePage() {
                       <img
                         src={photo.src}
                         alt={photo.alt}
-                        loading="lazy"
+                        loading="eager"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>

@@ -44,7 +44,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Sand Mold Casting',
     summary:
       'Fully integrated foundry and machining facility from pattern to finished part under one roof.',
-    image: '/images/A.png',
+    image: '/images/A.jpg',
     icon: 'flame',
   },
   {
@@ -52,7 +52,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'CI & MS Casting',
     summary:
       'High-precision Cast Iron, Mild Steel, and Grey Iron castings: pulleys, thresher balance wheels, helper cutter flywheels, randa machine parts, and juice machine castings.',
-    image: '/images/B.png',
+    image: '/images/B.jpg',
     icon: 'factory',
   },
   {
@@ -60,7 +60,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'High-Tolerance Machining',
     summary:
       'CNC and conventional machining with tolerances down to +/- 0.05 mm on finished assemblies.',
-    image: '/images/C.png',
+    image: '/images/C.jpg',
     icon: 'cog',
   },
   {
@@ -68,7 +68,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Quality Assurance',
     summary:
       'In-house metallurgical inspection, hardness testing, and dimensional QC on every batch.',
-    image: '/images/D.png',
+    image: '/images/D.jpg',
     icon: 'shield',
   },
 ];

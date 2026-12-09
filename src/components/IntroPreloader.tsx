@@ -81,7 +81,7 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <img
-          src="/images/A.png"
+          src="/images/A.jpg"
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover blur-xl"

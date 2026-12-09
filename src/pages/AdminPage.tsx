@@ -354,7 +354,7 @@ export function AdminPage() {
       <div className="min-h-screen white-glass-stage text-ink flex flex-col justify-center px-4 py-10 relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src="/images/A.png"
+            src="/images/A.jpg"
             alt=""
             aria-hidden="true"
             className="w-full h-full object-cover opacity-[0.26] blur-lg scale-105"

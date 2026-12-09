@@ -145,7 +145,7 @@ export function ContactSection({
           src="/images/4.jpg"
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover opacity-[0.30] blur-lg scale-105"
+          className="w-full h-full object-cover opacity-[0.30] blur-sm scale-105"
         />
         <div className="absolute -top-24 left-12 h-80 w-80 bg-cobalt/15 blur-3xl" />
         <div className="absolute bottom-0 right-12 h-96 w-96 bg-ink/15 blur-3xl" />
