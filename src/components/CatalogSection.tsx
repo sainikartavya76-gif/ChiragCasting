@@ -45,21 +45,13 @@ export function CatalogSection({
   }, [products, selectedCategory, query]);
 
   return (
-    <section id="catalog" className="white-glass-stage text-ink py-20 sm:py-28 relative overflow-hidden border-t border-stone">
+    <section id="catalog" className="white-glass-stage text-ink py-20 sm:py-28 relative overflow-hidden border-t border-white/60">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <img
-          src="/images/C.jpg"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover opacity-[0.34] blur-sm scale-105"
-        />
-        <div className="absolute -top-24 right-10 h-96 w-96 bg-cobalt/20 blur-3xl" />
-        <div className="absolute bottom-10 left-0 h-80 w-80 bg-ink/20 blur-3xl" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/25 to-slate-300/65" />
+        <div className="absolute -top-24 right-10 h-96 w-96" style={{ background: 'radial-gradient(circle, rgba(29,78,216,0.16), transparent 70%)' }} />
+        <div className="absolute bottom-10 left-0 h-80 w-80" style={{ background: 'radial-gradient(circle, rgba(15,23,42,0.12), transparent 70%)' }} />
       </div>
-      <div className="pointer-events-none absolute inset-0 grain-layer" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-        <div className="white-glass-strong rounded-[14px] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-6">
+        <div className="white-glass-tile rounded-[14px] p-6 sm:p-8 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cobalt block">
               03 / Frosted White Glass Catalog
@@ -94,7 +86,7 @@ export function CatalogSection({
         </div>
 
         {/* Filter Toolbar */}
-        <div className="mt-6 white-glass rounded-[12px] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mt-6 white-glass-tile rounded-[12px] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -155,7 +147,7 @@ export function CatalogSection({
             {filtered.map((product, index) => (
               <article
                 key={product.id}
-                className="group flex flex-col rounded-[12px] white-glass transition-transform duration-300 hover:-translate-y-1"
+                className="group flex flex-col rounded-[12px] white-glass-tile transition-transform duration-300 hover:-translate-y-1"
               >
                 <button
                   type="button"

@@ -141,19 +141,11 @@ export function ContactSection({
   return (
     <section id="contact" className="white-glass-stage text-ink py-20 sm:py-24 relative overflow-hidden border-t border-white/60">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <img
-          src="/images/4.jpg"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover opacity-[0.30] blur-sm scale-105"
-        />
-        <div className="absolute -top-24 left-12 h-80 w-80 bg-cobalt/15 blur-3xl" />
-        <div className="absolute bottom-0 right-12 h-96 w-96 bg-ink/15 blur-3xl" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/25 to-slate-300/60" />
+        <div className="absolute -top-24 left-12 h-80 w-80" style={{ background: 'radial-gradient(circle, rgba(29,78,216,0.14), transparent 70%)' }} />
+        <div className="absolute bottom-0 right-12 h-96 w-96" style={{ background: 'radial-gradient(circle, rgba(15,23,42,0.10), transparent 70%)' }} />
       </div>
-      <div className="pointer-events-none absolute inset-0 grain-layer" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-        <div className="white-glass-strong rounded-[14px] p-6 sm:p-8 max-w-3xl">
+        <div className="white-glass-tile rounded-[14px] p-6 sm:p-8 max-w-3xl">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cobalt block">
             04 / Request For Quotation
           </span>
@@ -167,7 +159,7 @@ export function ContactSection({
 
         <div className="mt-8 grid lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="rounded-[14px] white-glass-strong p-6 space-y-5">
+            <div className="rounded-[14px] white-glass-tile p-6 space-y-5">
               <div className="flex items-start gap-3.5">
                 <MapPin className="w-5 h-5 text-cobalt shrink-0 mt-0.5" />
                 <div className="space-y-3">
@@ -248,7 +240,7 @@ export function ContactSection({
               </div>
             </div>
 
-            <div className="rounded-[14px] overflow-hidden white-glass p-2 min-h-[260px] flex-1 relative">
+            <div className="rounded-[14px] overflow-hidden white-glass-tile p-2 min-h-[260px] flex-1 relative">
               <div className="relative h-full w-full rounded-[10px] overflow-hidden border border-white/70">
                 <iframe
                   title="Chirag Casting Factory Location - Ajitgarh, Sikar"
@@ -261,7 +253,7 @@ export function ContactSection({
                   href={COMPANY.contact.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="absolute bottom-3 right-3 px-3 py-1.5 rounded-[6px] white-glass-strong text-xs font-semibold text-ink hover:text-cobalt transition-colors"
+                  className="absolute bottom-3 right-3 px-3 py-1.5 rounded-[6px] white-glass-tile text-xs font-semibold text-ink hover:text-cobalt transition-colors"
                 >
                   Open Google Maps
                 </a>
@@ -269,7 +261,7 @@ export function ContactSection({
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-[14px] white-glass-strong p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-[14px] white-glass-tile p-6 sm:p-8">
             {submitted ? (
               <div className="flex flex-col items-center justify-center text-center py-16">
                 <div className="h-14 w-14 rounded-[8px] bg-cobalt flex items-center justify-center">

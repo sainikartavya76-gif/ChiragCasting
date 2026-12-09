@@ -15,7 +15,7 @@ import { CAPABILITIES, COMPANY, DEFAULT_PRODUCTS, FACILITY_PHOTOS } from '../dat
 import { fetchProducts } from '../lib/catalogStore';
 import { isSupabaseConfigured } from '../lib/supabase';
 import type { Product } from '../types';
-import { IntroPreloader } from '../components/IntroPreloader';
+import { IntroPreloader, isIntroAlreadySeen } from '../components/IntroPreloader';
 import { Navbar } from '../components/Navbar';
 import { Foundry3DShowcase } from '../components/Foundry3DShowcase';
 import { CatalogSection } from '../components/CatalogSection';
@@ -34,6 +34,7 @@ const CAP_ICONS = {
 };
 
 export function HomePage() {
+  const [introDone, setIntroDone] = useState<boolean>(() => isIntroAlreadySeen());
   const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
   const [loadingProducts, setLoadingProducts] = useState<boolean>(isSupabaseConfigured);
   const [selectedCadId, setSelectedCadId] = useState<string>(DEFAULT_PRODUCTS[0].id);
@@ -68,22 +69,15 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <IntroPreloader />
+      <IntroPreloader onComplete={() => setIntroDone(true)} />
       <Navbar />
 
       <main>
         {/* SECTION 1: WHITE FROSTED GLASS HERO + 3D CAD STAGE */}
         <section id="home" className="white-glass-stage pt-6 pb-16 sm:pt-10 sm:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <img
-              src="/images/A.jpg"
-              alt=""
-              aria-hidden="true"
-              className="w-full h-full object-cover opacity-[0.36] blur-sm scale-105"
-            />
-            <div className="absolute -top-24 -left-24 h-96 w-96 bg-cobalt/20 blur-3xl" />
-            <div className="absolute bottom-0 right-0 h-[420px] w-[420px] bg-ink/20 blur-3xl" />
-            <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/25 to-slate-300/60" />
+            <div className="absolute -top-24 -left-24 h-96 w-96 bg-cobalt/15" style={{ background: 'radial-gradient(circle, rgba(29,78,216,0.18), transparent 70%)' }} />
+            <div className="absolute bottom-0 right-0 h-[420px] w-[420px]" style={{ background: 'radial-gradient(circle, rgba(15,23,42,0.12), transparent 70%)' }} />
           </div>
           <div className="pointer-events-none absolute inset-0 grain-layer" />
           <div className="mx-auto max-w-7xl relative">
@@ -134,11 +128,15 @@ export function HomePage() {
             {/* Interactive 3D CAD Stage (7 cols) + White Frosted Glass Telemetry Bento (5 cols) */}
             <div className="mt-8 grid lg:grid-cols-12 gap-6 items-stretch">
               <div className="lg:col-span-7 min-w-0 w-full">
-                <Foundry3DShowcase
-                  products={products}
-                  selectedProductId={selectedCadId}
-                  onSelectProductId={setSelectedCadId}
-                />
+                {introDone ? (
+                  <Foundry3DShowcase
+                    products={products}
+                    selectedProductId={selectedCadId}
+                    onSelectProductId={setSelectedCadId}
+                  />
+                ) : (
+                  <div className="w-full h-[390px] sm:h-[460px] rounded-[14px] white-glass-tile" />
+                )}
               </div>
 
               <div className="lg:col-span-5 min-w-0 w-full flex flex-col gap-4">
@@ -236,19 +234,11 @@ export function HomePage() {
           className="white-glass-stage text-ink py-20 sm:py-24 relative overflow-hidden border-t border-white/60"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <img
-              src="/images/2.jpg"
-              alt=""
-              aria-hidden="true"
-              className="w-full h-full object-cover opacity-[0.30] blur-sm scale-105"
-            />
-            <div className="absolute top-12 right-12 h-80 w-80 bg-cobalt/15 blur-3xl" />
-            <div className="absolute bottom-16 left-10 h-96 w-96 bg-ink/15 blur-3xl" />
-            <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/25 to-slate-300/55" />
+            <div className="absolute top-12 right-12 h-80 w-80" style={{ background: 'radial-gradient(circle, rgba(29,78,216,0.14), transparent 70%)' }} />
+            <div className="absolute bottom-16 left-10 h-96 w-96" style={{ background: 'radial-gradient(circle, rgba(15,23,42,0.10), transparent 70%)' }} />
           </div>
-          <div className="pointer-events-none absolute inset-0 grain-layer" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-            <div className="white-glass-strong rounded-[14px] p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-end">
+            <div className="white-glass-tile rounded-[14px] p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-7">
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cobalt block">
                   01 / Core Capabilities
@@ -296,7 +286,7 @@ export function HomePage() {
                 return (
                   <article
                     key={cap.code}
-                    className="group rounded-[12px] white-glass p-4 flex flex-col justify-between gap-4 transition-transform duration-300 hover:-translate-y-1"
+                    className="group rounded-[12px] white-glass-tile p-4 flex flex-col justify-between gap-4 transition-transform duration-300 hover:-translate-y-1"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
@@ -328,7 +318,7 @@ export function HomePage() {
 
             {/* Legacy & All 4 Facility Photos inside Frosted Glass Frames */}
             <div id="about" className="mt-12 grid lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-5 white-glass-strong rounded-[14px] p-6 sm:p-8 flex flex-col justify-center space-y-5">
+              <div className="lg:col-span-5 white-glass-tile rounded-[14px] p-6 sm:p-8 flex flex-col justify-center space-y-5">
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cobalt block">
                   02 / Our Legacy &amp; Floor
                 </span>
@@ -372,7 +362,7 @@ export function HomePage() {
                     key={photo.src}
                     type="button"
                     onClick={() => setZoomPhoto({ src: photo.src, title: photo.alt })}
-                    className="group overflow-hidden rounded-[12px] white-glass p-2.5 cursor-zoom-in"
+                    className="group overflow-hidden rounded-[12px] white-glass-tile p-2.5 cursor-zoom-in"
                   >
                     <div className="h-44 sm:h-52 w-full overflow-hidden rounded-[8px] border border-white/70 bg-white/60">
                       <img

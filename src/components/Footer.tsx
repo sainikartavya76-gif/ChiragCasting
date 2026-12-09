@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="white-glass-stage text-ink border-t border-white/60 relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 grain-layer" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 relative">
-        <div className="white-glass-strong rounded-[14px] p-6 sm:p-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="white-glass-tile rounded-[14px] p-6 sm:p-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="sm:col-span-2">
             <Link to="/" className="inline-flex items-center gap-3 w-fit">
               <div className="h-11 w-11 rounded-[8px] bg-white p-0.5 overflow-hidden border border-stone">

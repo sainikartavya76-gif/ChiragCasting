@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
 
 interface IntroPreloaderProps {
   onComplete?: () => void;
@@ -15,8 +14,11 @@ export function markIntroSeen() {
   introPlayedInSpa = true;
 }
 
+export function isIntroAlreadySeen() {
+  return introPlayedInSpa;
+}
+
 export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
-  const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
   const [done, setDone] = useState(() => introPlayedInSpa);
 
@@ -37,30 +39,20 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
 
     introPlayedInSpa = true;
 
-    // 4.8s comfortable choreographed timeline so visitors watch the name write in & breathe
-    const duration = 4800;
-    const t0 = performance.now();
-    let rafId = 0;
+    // 3.9s pure GPU-composited timeline without 60fps setState loops
+    const exitTimer = window.setTimeout(() => {
+      setExiting(true);
+    }, 3900);
 
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / duration);
-      setProgress(p);
+    const doneTimer = window.setTimeout(() => {
+      setDone(true);
+      onComplete?.();
+    }, 4550);
 
-      if (p < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        window.setTimeout(() => {
-          setExiting(true);
-          window.setTimeout(() => {
-            setDone(true);
-            onComplete?.();
-          }, 750);
-        }, 280);
-      }
+    return () => {
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(doneTimer);
     };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
   }, [onComplete]);
 
   if (done) return null;
@@ -69,25 +61,12 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
     <div
       role="status"
       aria-label="Chirag Casting"
-      className={`fixed inset-0 z-[9999] white-glass-stage text-ink overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[9999] white-glass-stage text-ink overflow-hidden transition-all duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         exiting ? 'opacity-0 -translate-y-full pointer-events-none' : 'opacity-100 translate-y-0'
       }`}
     >
-      {/* Slowly drifting blurred industrial backdrop so the white glass stays alive */}
-      <motion.div
-        initial={{ scale: 1.16, opacity: 0.25 }}
-        animate={{ scale: 1.06, opacity: 0.36 }}
-        transition={{ duration: 4.8, ease: 'easeOut' }}
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <img
-          src="/images/A.jpg"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover blur-xl"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/15 to-white/60" />
-      </motion.div>
+      {/* Pre-softened backdrop without live CSS filter thrash */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-slate-200/70 via-white/40 to-blue-100/60" />
 
       {/* Discreet Skip Action */}
       <div className="absolute top-6 right-6 sm:top-9 sm:right-10 z-20">
@@ -98,107 +77,83 @@ export function IntroPreloader({ onComplete }: IntroPreloaderProps) {
             window.setTimeout(() => {
               setDone(true);
               onComplete?.();
-            }, 400);
+            }, 350);
           }}
-          className="px-4 py-2 rounded-[8px] white-glass text-[11px] font-mono uppercase tracking-[0.18em] text-ink/75 hover:text-cobalt transition-colors"
+          className="px-4 py-2 rounded-[8px] white-glass-tile text-[11px] font-mono uppercase tracking-[0.18em] text-ink/80 hover:text-cobalt transition-colors"
         >
           Skip
         </button>
       </div>
 
-      {/* Choreographed Centerpiece: Chirag Casting writes in letter-by-letter + shimmering glass sheen */}
+      {/* Pure 60fps GPU-Composited Letter Reveal */}
       <div className="absolute inset-0 flex items-center justify-center px-5 pointer-events-none">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="white-glass-strong rounded-[22px] px-7 py-12 sm:px-16 sm:py-16 max-w-3xl w-full text-center relative"
+        <div
+          className="white-glass-tile rounded-[22px] px-7 py-12 sm:px-16 sm:py-16 max-w-3xl w-full text-center relative"
+          style={{ animation: 'blurRise 0.6s cubic-bezier(0.16,1,0.3,1) both' }}
         >
-          {/* Continuous subtle diagonal glass specular light sweep */}
-          <motion.div
+          {/* Smooth single-pass light sheen across the glass tile */}
+          <div
             aria-hidden="true"
-            initial={{ x: '-120%' }}
-            animate={{ x: '220%' }}
-            transition={{
-              duration: 2.6,
-              delay: 1.4,
-              repeat: Infinity,
-              repeatDelay: 0.6,
-              ease: [0.4, 0, 0.2, 1],
-            }}
-            className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+            className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/65 to-transparent will-change-transform"
+            style={{ animation: 'sheenSweep 2.4s 1.2s ease-in-out infinite' }}
           />
 
-          <motion.p
-            initial={{ opacity: 0, letterSpacing: '0.45em' }}
-            animate={{ opacity: 1, letterSpacing: '0.32em' }}
-            transition={{ duration: 1.1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="font-mono text-[11px] sm:text-xs uppercase text-cobalt font-semibold relative"
+          <p
+            className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.3em] text-cobalt font-semibold relative"
+            style={{ animation: 'blurRise 0.6s 0.1s cubic-bezier(0.16,1,0.3,1) both' }}
           >
             Est. 2018 &nbsp;|&nbsp; Ajitgarh, Sikar
-          </motion.p>
+          </p>
 
           <h2 className="mt-5 flex flex-wrap items-baseline justify-center gap-x-4 sm:gap-x-6 text-5xl sm:text-7xl lg:text-[92px] leading-[0.98] relative">
             <span className="font-serif italic text-ink inline-flex">
               {FIRST_WORD.map((char, idx) => (
-                <motion.span
+                <span
                   key={`f-${idx}`}
-                  initial={{ opacity: 0, y: 28, filter: 'blur(10px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  transition={{
-                    duration: 0.55,
-                    delay: 0.28 + idx * 0.085,
-                    ease: [0.16, 1, 0.3, 1],
+                  className="inline-block will-change-transform"
+                  style={{
+                    animation: `charLift 0.52s ${(0.22 + idx * 0.08).toFixed(2)}s cubic-bezier(0.16,1,0.3,1) both`,
                   }}
-                  className="inline-block"
                 >
                   {char}
-                </motion.span>
+                </span>
               ))}
             </span>
 
             <span className="font-display font-bold tracking-[-0.04em] text-cobalt inline-flex">
               {SECOND_WORD.map((char, idx) => (
-                <motion.span
+                <span
                   key={`s-${idx}`}
-                  initial={{ opacity: 0, y: 28, filter: 'blur(10px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  transition={{
-                    duration: 0.55,
-                    delay: 0.85 + idx * 0.085,
-                    ease: [0.16, 1, 0.3, 1],
+                  className="inline-block will-change-transform"
+                  style={{
+                    animation: `charLift 0.52s ${(0.78 + idx * 0.08).toFixed(2)}s cubic-bezier(0.16,1,0.3,1) both`,
                   }}
-                  className="inline-block"
                 >
                   {char}
-                </motion.span>
+                </span>
               ))}
             </span>
           </h2>
 
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ duration: 1.0, delay: 1.65, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-6 h-[1.5px] w-28 bg-cobalt/45 origin-center relative"
+          <div
+            className="mx-auto mt-6 h-[1.5px] w-28 bg-cobalt/45 origin-center relative will-change-transform"
+            style={{ animation: 'lineExpand 0.7s 1.45s cubic-bezier(0.16,1,0.3,1) both' }}
           />
 
-          <motion.p
-            initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.9, delay: 2.0, ease: [0.16, 1, 0.3, 1] }}
+          <p
             className="mt-6 font-sans text-sm sm:text-base font-medium text-ink/80 tracking-[0.04em] relative"
+            style={{ animation: 'blurRise 0.65s 1.75s cubic-bezier(0.16,1,0.3,1) both' }}
           >
             Precision Metal Casting &amp; Machined Machinery Parts
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
       </div>
 
-      {/* Subtle Ultra-Thin Bottom Progress Line */}
+      {/* Smooth 60fps CSS-composited progress line (zero React re-renders) */}
       <div className="absolute left-0 right-0 bottom-0 h-[3px] bg-ink/10">
         <div
-          className="h-full origin-left transition-transform duration-75 bg-cobalt"
-          style={{ transform: `scaleX(${progress})` }}
+          className="h-full origin-left bg-cobalt will-change-transform"
+          style={{ animation: 'progressFill 3.9s linear forwards' }}
         />
       </div>
     </div>

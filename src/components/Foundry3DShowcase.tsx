@@ -282,9 +282,21 @@ export function Foundry3DShowcase({
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let rafId = 0;
+    let isVisible = true;
+    let renderedInitial = false;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(container);
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
+      if (!isVisible && renderedInitial) return;
+      renderedInitial = true;
       if (!isDragging && !prefersReducedMotion) {
         assembly.rotation.y += velY;
       }
@@ -295,6 +307,7 @@ export function Foundry3DShowcase({
     return () => {
       cancelAnimationFrame(rafId);
       cancelAnimationFrame(resizeRaf);
+      io.disconnect();
       ro.disconnect();
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
